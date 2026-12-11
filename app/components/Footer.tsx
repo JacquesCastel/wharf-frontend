@@ -27,7 +27,7 @@ export default async function Footer() {
       { href: '/work#content', label: t("components-Footer-15") },
       { href: '/agence-audiovisuelle-paris', label: t('video-paris-offer-link') },
       { href: '/film-corporate-paris', label: t('corporate-film-offer-link') },
-      { href: '/work#creation-ia', label: t("components-Footer-17") },
+      { href: '/agence-video-ia-paris', label: t("components-Footer-17") },
     ] },
     { title: t("components-Footer-18"), links: [
       { href: '/you#dirigeants', label: t("components-Footer-19") },

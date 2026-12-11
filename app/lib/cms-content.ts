@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import defaults from './page-copy.json';
+import { publicServiceHref } from './video-ia';
 import { insightTopics, offers, situations } from './editorial';
 import { insightAuthors } from './insights-authors';
 import { validateInsights, insightFormats, type InsightArticle } from './insights';
@@ -40,5 +41,5 @@ export const getLiveOffers = cache(async () => {
 });
 export const getLiveSituations = cache(async () => {
  const copy = await getPageCopy('you');
- return situations.map(situation => ({...situation,titre:copy.text('situation-'+situation.id+'-titre'),description:copy.text('situation-'+situation.id+'-description'),formats:copy.text('situation-'+situation.id+'-formats'),links:situation.links.map((link,i)=>({...link,label:copy.text('situation-'+situation.id+'-link-'+i)}))}));
+ return situations.map(situation => ({...situation,titre:copy.text('situation-'+situation.id+'-titre'),description:copy.text('situation-'+situation.id+'-description'),formats:copy.text('situation-'+situation.id+'-formats'),links:situation.links.map((link,i)=>({...link,href:publicServiceHref(link.href),label:copy.text('situation-'+situation.id+'-link-'+i)}))}));
 });

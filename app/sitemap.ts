@@ -10,6 +10,7 @@ import { SITE_URL } from './lib/site';
 import { authorPath } from './lib/insights-authors';
 import { manifestoPath, manifestoRevision } from './lib/manifesto';
 import { agencyPath, agencyRevision } from './lib/agency';
+import { videoIaPath, videoIaRevision } from './lib/video-ia';
 import { corporateFilmPath, corporateFilmRevision } from './lib/corporate-film';
 import { contentUsagePath, contentUsageUpdatedAt } from './lib/content-usage';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -21,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articleDates = articles.map(article => article.updatedAt);
   const projectDates = projects.map(project => project.updatedAt);
   const staticPages: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}${videoIaPath}`, lastModified: latestContentDate(modified('global'), videoIaRevision), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}${corporateFilmPath}`, lastModified: latestContentDate(modified('global'), corporateFilmRevision), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}${contentUsagePath}`, lastModified: new Date(contentUsageUpdatedAt), changeFrequency: 'yearly', priority: 0.2 },
     { url: `${SITE_URL}${agencyPath}`, lastModified: latestContentDate(modified('global'), agencyRevision), changeFrequency: 'monthly', priority: 0.7 },

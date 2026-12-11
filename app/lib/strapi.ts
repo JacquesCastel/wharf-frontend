@@ -1,4 +1,5 @@
 // lib/strapi.ts
+import { publicServiceHref } from './video-ia';
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://admin.bywharf.com';
 
 function mediaUrl(media: { url?: string; data?: { attributes?: { url?: string } } } | null | undefined): string | null {
@@ -21,7 +22,7 @@ function renderInline(node: RichTextNode): string {
         href = `${url.pathname}${url.search}${url.hash}`;
       }
     } catch { /* Relative links and mail/tel links retain their existing destination. */ }
-    text = `<a href="${escapeHtml(href)}">${text}</a>`;
+    text = `<a href="${escapeHtml(publicServiceHref(href))}">${text}</a>`;
   }
   return text;
 }

@@ -1,34 +1,18 @@
 import { getPageCopy, getInsights, getLiveOffers } from '../lib/cms-content';
 import { ServicesJsonLd } from './JsonLd';
 import FogBackdrop from './FogBackdrop';
-import { AI_PROJECT_ID, contactHref, contextProjects, contextReadings, offerNeeds } from '../lib/content-paths';
+import { contactHref, contextProjects, contextReadings, offerNeeds } from '../lib/content-paths';
 import { getPublishedProjects } from '../lib/projects';
 import ReadingLinks from './ReadingLinks';
-import ProjectProof from './ProjectProof';
 import ProjectLinks from './ProjectLinks';
 import ContextLinks from './ContextLinks';
+import Link from 'next/link';
+import { videoIaPath, videoIaDemoPath } from '../lib/video-ia';
 import EditorialMark from './EditorialMark';
-
-function AIOfferDetails({ text: t }: { text: (key: string) => string }) {
-  return <div className="ai-offer-details">
-    {[1, 2, 3].map(index => <section key={index}>
-      <h4>{t(`offer-creation-ia-section-${index}-title`)}</h4>
-      {t(`offer-creation-ia-section-${index}-text`).split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-    </section>)}
-    <section className="ai-offer-questions" aria-labelledby="ai-offer-questions-title">
-      <h4 id="ai-offer-questions-title">{t('offer-creation-ia-questions-title')}</h4>
-      {[1, 2, 3, 4].map(index => <details key={index}>
-        <summary>{t(`offer-creation-ia-question-${index}`)}</summary>
-        <p>{t(`offer-creation-ia-answer-${index}`)}</p>
-      </details>)}
-    </section>
-  </div>;
-}
 
 export default async function Offers({ compact = false }: { compact?: boolean }) {
   const { articles } = await getInsights();
   const projects = compact ? [] : await getPublishedProjects() ?? [];
-  const aiProject = projects.find(project => project.documentId === AI_PROJECT_ID);
   const copy = await getPageCopy('global');
   const t = copy.text;
   const offers = await getLiveOffers();
@@ -60,13 +44,7 @@ export default async function Offers({ compact = false }: { compact?: boolean })
             <FogBackdrop />
             <p className="expertise-subtitle">{t("components-Offers-6")}</p>
             <h3>{offer.title}</h3>
-            <p>{offer.description}</p>
-            {!compact && <ul>{offer.items.map(item => <li key={item}>{item}</li>)}</ul>}
-            {!compact && <AIOfferDetails text={t} />}
-            {aiProject && <ProjectProof project={aiProject} anchorId="creation-ia-exemple" headingLevel={4} />}
-            {!compact && <ReadingLinks items={contextReadings(articles, "/work#creation-ia")} label="Pour explorer les possibilités et les limites" />}
-            {!compact && <ContextLinks links={offerNeeds("/work#creation-ia")} label="Votre projet de film" />}
-            <a className="card-split-link" href={compact ? '/work#creation-ia' : contactHref('/work#creation-ia')}>{compact ? 'Explorer la création IA' : 'Parlons de votre projet'} {t("components-Offers-7")}</a>
+            {compact ? <><p>{offer.description}</p><Link className="card-split-link" href={videoIaPath}>Explorer la création IA →</Link></> : <p className="ai-offer-summary">{t('video-ia-work-before-demo')}<Link href={videoIaDemoPath}>{t('video-ia-work-demo-anchor')}</Link>{t('video-ia-work-between')}<Link href={videoIaPath}>{t('video-ia-work-offer-anchor')}</Link>. {t('video-ia-work-after')}</p>}
           </article>
         ))}
       </div>

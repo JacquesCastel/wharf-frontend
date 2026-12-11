@@ -1,5 +1,6 @@
 import type { InsightArticle } from './insights';
 import type { PublishedProject } from './projects';
+import { publicServiceHref } from './video-ia';
 import { CAFE_PROJECT_ID } from './project-editorial';
 
 export const AI_PROJECT_ID = 'd3n2ackc10ow3w8i3hd4yt0o';
@@ -63,14 +64,14 @@ const offerSituations: Record<string, string[]> = {
 };
 const contextLinks = (paths: string[]): ContextLink[] => [...new Set(paths)].flatMap(path => {
   const context = contentContexts.find(item => item.href === path);
-  return context ? [{ href: context.href, label: context.label }] : [];
+  return context ? [{ href: publicServiceHref(context.href), label: context.label }] : [];
 });
 export const offerNeeds = (path: string) => contextLinks(offerSituations[path] ?? []);
 export function contactContext(code: unknown) {
   return typeof code === 'string' ? contentContexts.find(context => context.code === code) : undefined;
 }
 export function contactHref(path: string): string {
-  const context = contentContexts.find(item => item.href === path);
+  const context = contentContexts.find(item => item.href === path || publicServiceHref(item.href) === path);
   return context ? `/contact?parcours=${context.code}#votre-projet` : '/contact';
 }
 export function articleRoutes(article: InsightArticle): ContextLink[] {

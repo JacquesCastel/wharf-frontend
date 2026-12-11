@@ -130,7 +130,7 @@ La page possède sa canonique de production, un AboutPage, une Person reliée à
 
 ## Film corporate à Paris
 
-La page `/film-corporate-paris` traite la production de films corporate B2B. La page audiovisuelle générale reste le point d’entrée pour les différents formats. Les trois autres pages piliers restent à rédiger avant publication ; aucune route vide n’est créée.
+La page `/film-corporate-paris` traite la production de films corporate B2B. La page audiovisuelle générale reste le point d’entrée pour les différents formats. La page vidéo IA dispose de sa propre offre ; les pages motion design et interview dirigeant restent à rédiger avant toute publication.
 
 Ses 123 textes et métadonnées se modifient dans **Pages du site → Textes communs / global**, blocs **FILM CORPORATE —**, repères `corporate-film-`. Séparer les paragraphes par une ligne vide, sans HTML. Les cinq réponses alimentent à la fois la FAQ visible et le JSON-LD `FAQPage` : le tableau budgétaire reste dans la page visible uniquement. Les montants sont des repères de cadrage ; les exemples Industrie et Conseil sont explicitement fictifs. L’adresse est une domiciliation. Les visuels proviennent des deux réalisations publiées, sans localisation de prise de vue supposée.
 
@@ -145,3 +145,18 @@ NODE_ENV=production /opt/wharf-node22/current/bin/node scripts/add-corporate-fil
 Le script ajoute les seuls blocs manquants et sauvegarde le contenu publié avant ajout. Il refuse de publier un autre brouillon global, vérifie le contrat compilé et peut reprendre sa propre mise à jour interrompue. Il ne crée ni modèle ni accès API. Les deux réalisations sont chargées depuis le portfolio publié. Le sitemap et la liste des routes publiques mesurables incluent la nouvelle page ; le consentement audience reste requis.
 
 Le type Schema.org FAQPage décrit la FAQ sans promesse de résultat enrichi. Google a retiré l’affichage enrichi FAQ le 7 mai 2026 ([journal Search Central](https://developers.google.com/search/updates), consulté le 11 décembre 2026).
+
+
+## Vidéo IA à Paris — 11 décembre 2026
+
+La page `/agence-video-ia-paris` porte l’offre commerciale de vidéo IA. Ses textes et métadonnées sont modifiables dans **Pages du site → Textes communs / global**, blocs **VIDÉO IA —**, repères `video-ia-`. Les cinq réponses alimentent la FAQ visible et le JSON-LD sans transformation du texte. Le tarif affiché est « Sur devis ». Les délais repères sont de 2 à 4 semaines pour un format court génératif et de 4 à 6 semaines avec tournage. La base comprend deux allers-retours regroupés par étape.
+
+WORK conserve son ancre `#creation-ia` et un résumé de 97 mots renvoyant vers la démonstration et la nouvelle page. Les anciens textes détaillés et questions `offer-creation-ia-*` restent dans le contrat CMS pour préserver les éditions, mais ne pilotent plus ce développement sur WORK. Les liens de service, du pied de page, des menus, des parcours YOU, des articles et du texte riche sont orientés vers la page dédiée. Les filtres de portfolio et les codes de contact ne changent pas.
+
+Les insertions d’articles sont limitées aux sections vérifiées `preuve` de `ia-communication-b2b-montrer-le-reel` et `parti-pris-et-intention` de `preparer-brief-film-message-public-contraintes`. Le renvoi vers la page film corporate reste présent dans le guide. La fiche de démonstration est éditée dans Strapi, bloc TexteBloc « Le film et les images ». Les dates éditoriales et les URLs des articles sont conservées pour ces compléments de navigation.
+
+Le visuel publié est une image générée de la démonstration existante (média 23), avec mention explicite et alt descriptif. Le schéma tournage / animation / IA reste en HTML. Aucun comparatif image repère / plan retenu ni emplacement vide n’est publié tant que la paire réelle n’est pas disponible.
+
+Installation : ajouter uniquement les repères `video-ia-` manquants de `cms/src/data/video-ia-texts.json` aux contrats source et compilé du Strapi existant, après sauvegardes privées. Redémarrer avec le runtime Node 22 dédié, puis exécuter `scripts/add-video-ia.cjs` avec le JSON et un chemin de sauvegarde privé neuf. Le script préserve tous les blocs existants et refuse de publier un brouillon global différent. Aucun nouvel accès ni modèle CMS n’est créé. La mise à jour de la fiche de démonstration utilise également un contrôle du brouillon, une sauvegarde et une vérification des autres médias et blocs.
+
+Après cette mise en ligne, Jacques demande une pause de 6 à 8 semaines sur les nouvelles pages d’offre, pour observer les résultats et privilégier le commercial. Ne pas lancer les pages motion design et interview dirigeant dans ce chantier. Les articles récurrents restent un chantier distinct.

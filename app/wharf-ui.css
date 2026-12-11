@@ -493,3 +493,7 @@ html:not([data-contrast="high"]):not([data-contrast="inverted"]) :is(.wharf-publ
 .wharf-public .ai-offer-questions details p { margin: 16px 0 0; }
 .wharf-public .ai-offer-questions summary:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 .wharf-project .project-summary { max-width: 70ch; margin: 32px 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.6; color: inherit; }
+
+/* Le résumé IA de WORK renvoie vers l’offre détaillée sans perdre le contraste. */
+.wharf-public .editorial-ai-offer .ai-offer-summary { max-width: 900px; }
+.wharf-public .editorial-ai-offer .ai-offer-summary a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }

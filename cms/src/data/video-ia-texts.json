@@ -1,0 +1,342 @@
+{
+  "video-ia-seo-title": {
+    "label": "VIDÉO IA — seo title",
+    "value": "Agence vidéo IA à Paris — Création B2B | Wharf"
+  },
+  "video-ia-seo-description": {
+    "label": "VIDÉO IA — seo description",
+    "value": "Wharf conçoit vos vidéos IA à Paris : récit, direction artistique humaine, montage et son. Création générative ou hybride avec tournage. Sur devis."
+  },
+  "video-ia-eyebrow": {
+    "label": "VIDÉO IA — eyebrow",
+    "value": "WHARF / VIDÉO IA"
+  },
+  "video-ia-h1": {
+    "label": "VIDÉO IA — h1",
+    "value": "Agence vidéo IA à Paris"
+  },
+  "video-ia-h1-end": {
+    "label": "VIDÉO IA — h1 end",
+    "value": "donner forme à votre récit"
+  },
+  "video-ia-intro": {
+    "label": "VIDÉO IA — intro",
+    "value": "Vous cherchez à mettre en images une idée, un univers de marque ou une situation qui serait difficile à tourner. Wharf conçoit des vidéos IA pour la communication B2B, de l’écriture aux versions prêtes à diffuser.\n\nLa direction artistique reste humaine. Elle guide le découpage, les images repères et le choix des plans. Le montage et le son construisent ensuite la continuité du film. Selon le sujet, la création générative s’associe à un tournage ou à de l’animation."
+  },
+  "video-ia-cta": {
+    "label": "VIDÉO IA — cta",
+    "value": "Parlons de votre film IA"
+  },
+  "video-ia-demo-link": {
+    "label": "VIDÉO IA — demo link",
+    "value": "Voir la démonstration IA"
+  },
+  "video-ia-offer-link": {
+    "label": "VIDÉO IA — offer link",
+    "value": "Création image & vidéo IA à Paris"
+  },
+  "video-ia-nav-uses": {
+    "label": "VIDÉO IA — nav uses",
+    "value": "Les usages"
+  },
+  "video-ia-nav-method": {
+    "label": "VIDÉO IA — nav method",
+    "value": "La méthode"
+  },
+  "video-ia-nav-demo": {
+    "label": "VIDÉO IA — nav demo",
+    "value": "La démonstration"
+  },
+  "video-ia-nav-faq": {
+    "label": "VIDÉO IA — nav faq",
+    "value": "Budget & questions"
+  },
+  "video-ia-uses-title": {
+    "label": "VIDÉO IA — uses title",
+    "value": "Ce que votre vidéo doit faire comprendre guide la création"
+  },
+  "video-ia-uses-intro": {
+    "label": "VIDÉO IA — uses intro",
+    "value": "Le design narratif relie votre intention, le récit et ce que votre public peut en comprendre. Avant de générer une image, nous précisons son rôle : imaginer un univers, rendre une idée sensible ou accompagner un propos. Une image générée n’est jamais présentée comme la captation d’une situation réelle."
+  },
+  "video-ia-use-1-title": {
+    "label": "VIDÉO IA — use 1 title",
+    "value": "Construire un univers visuel"
+  },
+  "video-ia-use-1-text": {
+    "label": "VIDÉO IA — use 1 text",
+    "value": "Un film de marque ou un contenu de campagne peut faire appel à des décors, des personnages et des situations imaginés. Nous définissons une direction visuelle : composition, lumière, couleurs et place du mouvement. Les essais servent à choisir les images qui soutiennent le récit."
+  },
+  "video-ia-use-2-title": {
+    "label": "VIDÉO IA — use 2 title",
+    "value": "Concevoir un format court"
+  },
+  "video-ia-use-2-text": {
+    "label": "VIDÉO IA — use 2 text",
+    "value": "Une idée centrale, une progression et des plans sélectionnés pour leur rôle dans le film. Nous préparons le format principal et les déclinaisons utiles à vos supports. Le rythme, la parole éventuelle et le son se travaillent avec les images."
+  },
+  "video-ia-use-3-title": {
+    "label": "VIDÉO IA — use 3 title",
+    "value": "Associer des images tournées et générées"
+  },
+  "video-ia-use-3-text": {
+    "label": "VIDÉO IA — use 3 text",
+    "value": "Votre film peut relier une parole réelle à des séquences imaginées. Nous distinguons dès le découpage les personnes, les lieux ou les gestes à documenter et les passages qui relèvent de la création. Cette distinction reste explicite dans la présentation du film."
+  },
+  "video-ia-choice-title": {
+    "label": "VIDÉO IA — choice title",
+    "value": "Tournage, animation ou IA : choisir selon la séquence"
+  },
+  "video-ia-choice-intro": {
+    "label": "VIDÉO IA — choice intro",
+    "value": "Ces techniques répondent à des besoins différents. Pour un produit précis, une interface ou des locaux reconnaissables, nous examinons le tournage, la 3D ou le motion design. La création générative convient à un univers imaginé dont les variations peuvent être discutées."
+  },
+  "video-ia-diagram-1-title": {
+    "label": "VIDÉO IA — diagram 1 title",
+    "value": "Tournage"
+  },
+  "video-ia-diagram-1-text": {
+    "label": "VIDÉO IA — diagram 1 text",
+    "value": "Personnes, gestes et lieux à documenter."
+  },
+  "video-ia-diagram-2-title": {
+    "label": "VIDÉO IA — diagram 2 title",
+    "value": "Animation"
+  },
+  "video-ia-diagram-2-text": {
+    "label": "VIDÉO IA — diagram 2 text",
+    "value": "Fonctionnement ou relations à expliquer."
+  },
+  "video-ia-diagram-3-title": {
+    "label": "VIDÉO IA — diagram 3 title",
+    "value": "IA"
+  },
+  "video-ia-diagram-3-text": {
+    "label": "VIDÉO IA — diagram 3 text",
+    "value": "Univers ou situations imaginés."
+  },
+  "video-ia-diagram-common": {
+    "label": "VIDÉO IA — diagram common",
+    "value": "Direction artistique · Montage · Son"
+  },
+  "video-ia-diagram-caption": {
+    "label": "VIDÉO IA — diagram caption",
+    "value": "Trois moyens de produire des images. Le choix dépend de ce que chaque séquence doit montrer."
+  },
+  "video-ia-corporate-link": {
+    "label": "VIDÉO IA — corporate link",
+    "value": "Explorer la production de films corporate"
+  },
+  "video-ia-method-title": {
+    "label": "VIDÉO IA — method title",
+    "value": "Une direction humaine, des étapes de validation définies"
+  },
+  "video-ia-method-intro": {
+    "label": "VIDÉO IA — method intro",
+    "value": "Jacques Castel conduit le projet et reste votre interlocuteur. Selon le périmètre, il réunit les compétences indépendantes nécessaires à l’écriture, à l’image et à la postproduction. Les décisions créatives sont discutées à partir de documents et de versions identifiables."
+  },
+  "video-ia-step-1-title": {
+    "label": "VIDÉO IA — step 1 title",
+    "value": "Écrire le récit et le découpage"
+  },
+  "video-ia-step-1-text": {
+    "label": "VIDÉO IA — step 1 text",
+    "value": "Nous précisons le public, le message, les usages et les contraintes. Le découpage décrit la progression, le rôle de chaque plan et le choix des techniques. Nous identifions les éléments qui doivent rester fidèles à votre activité."
+  },
+  "video-ia-step-1-client": {
+    "label": "VIDÉO IA — step 1 client",
+    "value": "Partager le contexte, les références utiles et les informations qui peuvent être utilisées. Valider le message et le découpage."
+  },
+  "video-ia-step-2-title": {
+    "label": "VIDÉO IA — step 2 title",
+    "value": "Choisir les images repères"
+  },
+  "video-ia-step-2-text": {
+    "label": "VIDÉO IA — step 2 text",
+    "value": "Les images repères donnent une base commune pour discuter du cadrage, des personnages, des décors et de la lumière. Nous sélectionnons un univers avant de développer les plans. La cohérence attendue et les limites de représentation sont examinées à cette étape."
+  },
+  "video-ia-step-2-client": {
+    "label": "VIDÉO IA — step 2 client",
+    "value": "Regrouper les retours sur la direction visuelle et valider les repères avant la production des séquences."
+  },
+  "video-ia-step-3-title": {
+    "label": "VIDÉO IA — step 3 title",
+    "value": "Produire les plans, monter et travailler le son"
+  },
+  "video-ia-step-3-text": {
+    "label": "VIDÉO IA — step 3 text",
+    "value": "Nous développons les séquences retenues et organisons leur succession au montage. La voix éventuelle, les ambiances, la musique et les finitions participent au récit. Les versions et les formats livrés correspondent aux usages convenus."
+  },
+  "video-ia-step-3-client": {
+    "label": "VIDÉO IA — step 3 client",
+    "value": "Transmettre les commentaires regroupés sur le montage et valider les versions prévues au devis."
+  },
+  "video-ia-client-label": {
+    "label": "VIDÉO IA — client label",
+    "value": "Votre participation"
+  },
+  "video-ia-method-reviews": {
+    "label": "VIDÉO IA — method reviews",
+    "value": "Notre base de travail prévoit deux allers-retours regroupés par étape : découpage, images repères, puis montage. Un changement d’univers après validation des repères demande de réexaminer le périmètre avant exécution."
+  },
+  "video-ia-planning-title": {
+    "label": "VIDÉO IA — planning title",
+    "value": "Budget et calendrier se définissent avec le périmètre"
+  },
+  "video-ia-budget-label": {
+    "label": "VIDÉO IA — budget label",
+    "value": "Sur devis"
+  },
+  "video-ia-budget-text": {
+    "label": "VIDÉO IA — budget text",
+    "value": "Le chiffrage tient compte de l’écriture, des plans à stabiliser, du tournage éventuel, du son et des déclinaisons. Les essais et les choix de postproduction font partie du travail de production."
+  },
+  "video-ia-delay-short-label": {
+    "label": "VIDÉO IA — delay short label",
+    "value": "Format court tout génératif"
+  },
+  "video-ia-delay-short-value": {
+    "label": "VIDÉO IA — delay short value",
+    "value": "2 à 4 semaines"
+  },
+  "video-ia-delay-hybrid-label": {
+    "label": "VIDÉO IA — delay hybrid label",
+    "value": "Production hybride avec tournage"
+  },
+  "video-ia-delay-hybrid-value": {
+    "label": "VIDÉO IA — delay hybrid value",
+    "value": "4 à 6 semaines"
+  },
+  "video-ia-delay-note": {
+    "label": "VIDÉO IA — delay note",
+    "value": "Ces délais sont des repères. Ils dépendent du niveau de précision attendu, des disponibilités de tournage et des validations sur les images repères."
+  },
+  "video-ia-demo-title": {
+    "label": "VIDÉO IA — demo title",
+    "value": "Une démonstration pour voir les choix de création"
+  },
+  "video-ia-demo-text": {
+    "label": "VIDÉO IA — demo text",
+    "value": "« Images et films IA — direction artistique et création » est une démonstration d’avant-vente de Wharf. Le film et sa galerie permettent d’examiner des choix d’univers, de composition, de montage et de son.\n\nCette réalisation montre un travail de création. Elle ne constitue ni un cas client chiffré, ni la documentation d’une situation réelle."
+  },
+  "video-ia-image-label": {
+    "label": "VIDÉO IA — image label",
+    "value": "Image générée — démonstration Wharf"
+  },
+  "video-ia-image-alt": {
+    "label": "VIDÉO IA — image alt",
+    "value": "Une voiture sur une route côtière, avec un conducteur à tête d’oiseau."
+  },
+  "video-ia-image-caption": {
+    "label": "VIDÉO IA — image caption",
+    "value": "Une situation imaginée, issue de notre démonstration d’avant-vente. Le récit et la direction artistique guident la création des images."
+  },
+  "video-ia-ethics-title": {
+    "label": "VIDÉO IA — ethics title",
+    "value": "Des images imaginées, un usage explicite"
+  },
+  "video-ia-ethics-text": {
+    "label": "VIDÉO IA — ethics text",
+    "value": "Les séquences générées sont identifiées et ne sont jamais présentées comme des prises de vue du réel. Les données confidentielles restent exclues des outils dont le cadre de traitement n’a pas été validé pour le projet.\n\nLes usages prévus et les conditions commerciales des outils sont examinés en préparation. Le contrat précise les supports, les territoires, la durée et les éventuelles diffusions publicitaires. Nous ne promettons pas d’exclusivité juridique sur les éléments générés par l’IA."
+  },
+  "video-ia-faq-title": {
+    "label": "VIDÉO IA — faq title",
+    "value": "Vos questions sur la production vidéo IA"
+  },
+  "video-ia-question-1": {
+    "label": "VIDÉO IA — question 1",
+    "value": "Comment est chiffrée une vidéo IA à Paris ?"
+  },
+  "video-ia-answer-1": {
+    "label": "VIDÉO IA — answer 1",
+    "value": "La production est proposée sur devis, selon le travail d'écriture, le nombre de plans à stabiliser, l'ajout éventuel d'un tournage, le son et les déclinaisons. L'IA réduit certains frais de décor ou de déplacement, mais ne supprime ni la conception, ni les essais, ni le montage."
+  },
+  "video-ia-question-2": {
+    "label": "VIDÉO IA — question 2",
+    "value": "Combien de temps faut-il pour livrer ?"
+  },
+  "video-ia-answer-2": {
+    "label": "VIDÉO IA — answer 2",
+    "value": "Comptez généralement 2 à 4 semaines pour un format court tout génératif, et 4 à 6 semaines si un tournage s'ajoute. Le délai dépend surtout des validations sur les images repères et du niveau de précision attendu."
+  },
+  "video-ia-question-3": {
+    "label": "VIDÉO IA — question 3",
+    "value": "Peut-on reproduire exactement notre produit ou nos locaux ?"
+  },
+  "video-ia-answer-3": {
+    "label": "VIDÉO IA — answer 3",
+    "value": "Rarement de façon fiable sur toute une séquence. Pour une machine précise, une interface ou un lieu reconnaissable, le tournage, la 3D ou le motion design restent plus sûrs."
+  },
+  "video-ia-question-4": {
+    "label": "VIDÉO IA — question 4",
+    "value": "Quels droits et garanties prévoyez-vous ?"
+  },
+  "video-ia-answer-4": {
+    "label": "VIDÉO IA — answer 4",
+    "value": "Le périmètre d'usage est précisé au contrat : supports, territoires, durée et éventuelle diffusion publicitaire. Les outils retenus sont examinés sur leurs conditions commerciales, sans promettre une exclusivité juridique qu'aucun prestataire ne maîtrise seul."
+  },
+  "video-ia-question-5": {
+    "label": "VIDÉO IA — question 5",
+    "value": "Combien de cycles de retours sont inclus ?"
+  },
+  "video-ia-answer-5": {
+    "label": "VIDÉO IA — answer 5",
+    "value": "Notre base de travail prévoit deux allers-retours par étape de validation : découpage, images repères, puis montage. Changer d'univers visuel après validation des repères rouvre le périmètre et se discute avant exécution."
+  },
+  "video-ia-closing-title": {
+    "label": "VIDÉO IA — closing title",
+    "value": "Commençons par votre sujet et les images qu’il demande"
+  },
+  "video-ia-closing-text": {
+    "label": "VIDÉO IA — closing text",
+    "value": "Indiquez votre public, le message, vos supports et votre échéance. Précisez les éléments à représenter fidèlement et les contraintes de confidentialité. Nous pourrons définir le dispositif et préparer un devis."
+  },
+  "video-ia-closing-cta": {
+    "label": "VIDÉO IA — closing cta",
+    "value": "Présenter votre projet de vidéo IA"
+  },
+  "video-ia-work-before-demo": {
+    "label": "VIDÉO IA — work before demo",
+    "value": "Wharf conçoit des images et des films IA à partir d’un message, d’un récit et d’une direction artistique humaine. Nous écrivons le découpage, construisons les images repères, puis travaillons le montage et le son. Selon le sujet, la création générative s’associe à un tournage ou à de l’animation. Les séquences générées restent identifiées ; elles ne servent pas à documenter un fait réel. Notre "
+  },
+  "video-ia-work-demo-anchor": {
+    "label": "VIDÉO IA — work demo anchor",
+    "value": "démonstration IA"
+  },
+  "video-ia-work-between": {
+    "label": "VIDÉO IA — work between",
+    "value": " donne à voir cette approche. Pour les usages, les étapes, les délais et les conditions de production, consultez notre "
+  },
+  "video-ia-work-offer-anchor": {
+    "label": "VIDÉO IA — work offer anchor",
+    "value": "accompagnement en vidéo IA à Paris"
+  },
+  "video-ia-work-after": {
+    "label": "VIDÉO IA — work after",
+    "value": "Chaque projet est chiffré sur devis."
+  },
+  "video-ia-article-real-before": {
+    "label": "VIDÉO IA — article real before",
+    "value": "Pour décider ce qu’un film peut générer et ce qu’il doit documenter, découvrez notre "
+  },
+  "video-ia-article-real-anchor": {
+    "label": "VIDÉO IA — article real anchor",
+    "value": "accompagnement en vidéo IA pour la communication B2B"
+  },
+  "video-ia-article-real-after": {
+    "label": "VIDÉO IA — article real after",
+    "value": "."
+  },
+  "video-ia-article-brief-before": {
+    "label": "VIDÉO IA — article brief before",
+    "value": "Si votre parti pris inclut des images générées, notre "
+  },
+  "video-ia-article-brief-anchor": {
+    "label": "VIDÉO IA — article brief anchor",
+    "value": "méthode de création vidéo IA"
+  },
+  "video-ia-article-brief-after": {
+    "label": "VIDÉO IA — article brief after",
+    "value": " précise comment cadrer les images repères, leur validation et l’éventuel recours au tournage."
+  }
+}

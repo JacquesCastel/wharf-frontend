@@ -1,3 +1,4 @@
+import { publicServiceHref } from './video-ia';
 export type PublicMenuItem = { id: number; label: string; url: string };
 const pathOf = (url: string) => {
   try {
@@ -15,5 +16,5 @@ export function publicMenuLinks(items: PublicMenuItem[]): PublicMenuItem[] {
   if (!links.some(item => pathOf(item.url) === '/insights')) links.push({ id: -1, label: 'INSIGHTS', url: '/insights' });
   const insights = links.findIndex(item => pathOf(item.url) === '/insights');
   links.splice(insights + 1, 0, manifesto, agency);
-  return links;
+  return links.map(item => ({ ...item, url: publicServiceHref(item.url) }));
 }

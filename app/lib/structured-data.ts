@@ -1,3 +1,4 @@
+import { videoIaPath } from './video-ia';
 import { positioning, description, offers } from './editorial';
 import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID, absoluteUrl, webPageId, serviceId } from './site';
 import type { InsightAuthor } from './insights-authors';
@@ -28,7 +29,7 @@ export const breadcrumbsSchema = (items: { name: string; path: string }[]): Sche
 export const servicesSchema = (items = offers): Schema[] => items.map(offer => ({
   '@context': 'https://schema.org', '@type': 'Service', '@id': serviceId(offer.id),
   name: offer.id === 'strategy' ? 'Stratégie de communication B2B' : offer.id === 'content' ? 'Création de contenus B2B' : offer.id === 'video' ? 'Production vidéo B2B' : offer.title,
-  description: offer.description, url: absoluteUrl(offer.id === 'video' ? '/agence-audiovisuelle-paris' : `/work#${offer.id}`), provider: { '@id': ORGANIZATION_ID },
+  description: offer.description, url: absoluteUrl(offer.id === 'video' ? '/agence-audiovisuelle-paris' : offer.id === 'creation-ia' ? videoIaPath : `/work#${offer.id}`), provider: { '@id': ORGANIZATION_ID },
 }));
 export const personSchema = (person: InsightAuthor): Schema => ({
   '@context': 'https://schema.org', '@type': 'Person', '@id': `${absoluteUrl(authorPath(person.slug))}#person`,
