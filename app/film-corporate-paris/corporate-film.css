@@ -47,6 +47,7 @@
 .wharf-corporate .corporate-answer .corporate-table-wrap { margin: 28px 0; }
 .wharf-corporate .corporate-answer table { min-width: 590px; }
 .wharf-corporate .corporate-answer td:nth-child(2) { white-space: nowrap; }
+:is([data-contrast="high"], [data-contrast="inverted"]) .wharf-corporate :is(.corporate-diagram li, .corporate-planning, .corporate-demos, thead th) { background: var(--color-bg-secondary); color: var(--color-primary); }
 @media (max-width: 1000px) {
   .wharf-corporate .corporate-format-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .wharf-corporate .corporate-diagram ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
