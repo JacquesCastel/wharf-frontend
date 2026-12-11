@@ -22,6 +22,7 @@ export default async function YouPage() {
   const copy = await getPageCopy('you');
   const t = copy.text;
   const seoCopy = copy;
+  const filmCopy = await getPageCopy('global');
   const situations = await getLiveSituations();
   const projects = await getPublishedProjects() ?? [];
   return (
@@ -51,6 +52,7 @@ export default async function YouPage() {
                 <p><strong>{t("you-page-8")}</strong> {situation.formats}</p>
                 <ul className="you-situation-paths" aria-label="Les accompagnements pour ce besoin">
                   {situation.links.map(link => <li key={link.href}><a className="card-split-link" href={link.href}>{link.label} {t("you-page-9")}</a></li>)}
+                  {["film", "transformation"].includes(situation.id) && <li><a className="card-split-link" href="/film-corporate-paris">{filmCopy.text(situation.id === "film" ? "corporate-film-film-situation-link" : "corporate-film-change-situation-link")} →</a></li>}
                 </ul>
                 <ReadingLinks items={readings} label="Pour éclairer ce besoin" />
                 <ProjectLinks projects={contextProjects(projects, `/you#${situation.id}`)} />

@@ -51,7 +51,7 @@ export default async function AudiovisualParisPage() {
     <section className="editorial-section audiovisual-formats" id="formats" aria-labelledby="formats-title">
       <div className="work-container"><h2 id="formats-title">{t('formats-title')}</h2><p>{t('formats-intro')}</p>
         <div className="audiovisual-grid">{[1, 2, 3, 4, 5, 6].map(index => <article key={index}>
-          <span className="editorial-eyebrow" aria-hidden="true">0{index}</span><h3>{t(`format-${index}-title`)}</h3><p>{t(`format-${index}-text`)}</p>
+          <span className="editorial-eyebrow" aria-hidden="true">0{index}</span><h3>{t(`format-${index}-title`)}</h3><p>{t(`format-${index}-text`)}</p>{index === 1 && <a href="/film-corporate-paris" className="card-split-link">{copy.text('corporate-film-offer-link')} →</a>}
         </article>)}</div>
       </div>
     </section>

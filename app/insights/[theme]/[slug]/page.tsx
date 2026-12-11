@@ -1,7 +1,8 @@
 import ScrollMotion from '../../../components/ScrollMotion';
 import InsightMotion from '../../../components/InsightMotion';
 import EditorialMark from '../../../components/EditorialMark';
-import { getInsights, getLiveArticle } from '../../../lib/cms-content';
+import { corporateFilmArticleLinks, corporateFilmPath } from '../../../lib/corporate-film';
+import { getInsights, getLiveArticle, getPageCopy } from '../../../lib/cms-content';
 import { getPublishedProjects } from '../../../lib/projects';
 import { CAFE_PROJECT_ID } from '../../../lib/project-editorial';
 import { articleContactHref, articleRoutes, contextualProjectIds } from '../../../lib/content-paths';
@@ -32,6 +33,8 @@ export default async function ArticlePage({ params }: Props) {
   const { theme, slug } = await params;
   const article = await getLiveArticle(theme, slug);
   if (!article) notFound();
+  const filmLink = corporateFilmArticleLinks.find(link => link.theme === theme && link.slug === slug);
+  const filmCopy = filmLink ? await getPageCopy('global') : undefined;
   const topic = publishedTopics.find(topic => topic.slug === theme)!;
   const format = getArticleFormat(article);
   const author = articleAuthor(article);
@@ -57,7 +60,7 @@ export default async function ArticlePage({ params }: Props) {
       {article.takeaway && <aside className="insight-takeaway" aria-label="À retenir"><strong>À retenir</strong><p>{article.takeaway}</p></aside>}
       <InsightMotion theme={article.theme} slug={article.slug} />
       <nav className="insight-toc" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol>{article.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol></nav>
-      {article.sections.map(section => <section key={section.id} id={section.id} className="insight-section"><h2>{section.title}</h2>{section.paragraphs.map((p, i) => <p key={i}>{p}</p>)}{section.items && <ul>{section.items.map(item => <li key={item}>{item}</li>)}</ul>}{section.table && <div className="insight-table-wrap"><table className="insight-table"><caption>{section.table.caption}</caption><thead><tr>{section.table.headers.map(header => <th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.map((cell, column) => column === 0 ? <th key={column} scope="row">{cell}</th> : <td key={column}>{cell}</td>)}</tr>)}</tbody></table></div>}{section.source && <p className="insight-source">Source : <InsightSource source={section.source} /></p>}</section>)}
+      {article.sections.map(section => <section key={section.id} id={section.id} className="insight-section"><h2>{section.title}</h2>{section.paragraphs.map((p, i) => <p key={i}>{p}</p>)}{section.items && <ul>{section.items.map(item => <li key={item}>{item}</li>)}</ul>}{section.table && <div className="insight-table-wrap"><table className="insight-table"><caption>{section.table.caption}</caption><thead><tr>{section.table.headers.map(header => <th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.map((cell, column) => column === 0 ? <th key={column} scope="row">{cell}</th> : <td key={column}>{cell}</td>)}</tr>)}</tbody></table></div>}{section.source && <p className="insight-source">Source : <InsightSource source={section.source} /></p>}{filmLink?.section === section.id && filmCopy && <p>{filmCopy.text(`corporate-film-${filmLink.copy}-before`)}<Link href={corporateFilmPath}>{filmCopy.text(`corporate-film-${filmLink.copy}-anchor`)}</Link>{filmCopy.text(`corporate-film-${filmLink.copy}-after`)}</p>}</section>)}
       {article.research && <section className="insight-section" aria-labelledby="research-method">
         <h2 id="research-method">Méthode et périmètre</h2>
         {article.research.series === 'observatoire-wharf' && <p className="editorial-eyebrow">Observatoire Wharf</p>}

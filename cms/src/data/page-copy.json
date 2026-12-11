@@ -1739,6 +1739,498 @@
       "agency-cta-link": {
         "label": "AGENCE — lien final de contact",
         "value": "Échangeons sur votre projet"
+      },
+      "corporate-film-seo-title": {
+        "label": "FILM CORPORATE — seo title",
+        "value": "Production de films corporate à Paris | Wharf"
+      },
+      "corporate-film-seo-description": {
+        "label": "FILM CORPORATE — seo description",
+        "value": "Wharf conçoit vos films corporate à Paris : scénario, tournage et montage pour vos enjeux B2B et de communication interne. Parlons de votre projet."
+      },
+      "corporate-film-eyebrow": {
+        "label": "FILM CORPORATE — eyebrow",
+        "value": "WHARF / FILM CORPORATE"
+      },
+      "corporate-film-h1": {
+        "label": "FILM CORPORATE — h1",
+        "value": "Production de films corporate à Paris"
+      },
+      "corporate-film-h1-end": {
+        "label": "FILM CORPORATE — h1 end",
+        "value": "rendre votre entreprise concrète"
+      },
+      "corporate-film-intro": {
+        "label": "FILM CORPORATE — intro",
+        "value": "Vous devez présenter une activité technique, porter la parole d’une direction ou expliquer une transformation à vos équipes.\n\nWharf conçoit et produit votre film corporate à Paris, du cadrage du sujet aux versions prêtes à diffuser. Nous travaillons le message, le scénario et les images pour donner à vos publics les repères dont ils ont besoin."
+      },
+      "corporate-film-cta": {
+        "label": "FILM CORPORATE — cta",
+        "value": "Parlons de votre film"
+      },
+      "corporate-film-projects-cta": {
+        "label": "FILM CORPORATE — projects cta",
+        "value": "Voir les réalisations"
+      },
+      "corporate-film-nav-formats": {
+        "label": "FILM CORPORATE — nav formats",
+        "value": "Les usages"
+      },
+      "corporate-film-nav-method": {
+        "label": "FILM CORPORATE — nav method",
+        "value": "La production"
+      },
+      "corporate-film-nav-projects": {
+        "label": "FILM CORPORATE — nav projects",
+        "value": "Les exemples"
+      },
+      "corporate-film-nav-faq": {
+        "label": "FILM CORPORATE — nav faq",
+        "value": "Budget & questions"
+      },
+      "corporate-film-approach-title": {
+        "label": "FILM CORPORATE — approach title",
+        "value": "Un film commence par ce que vous voulez faire comprendre"
+      },
+      "corporate-film-approach-text": {
+        "label": "FILM CORPORATE — approach text",
+        "value": "Votre entreprise possède un savoir-faire, une histoire et une manière de travailler. Pour en faire un film, il faut choisir un angle : ce que vous voulez montrer, les faits qui soutiennent votre propos et les personnes auxquelles vous vous adressez.\n\nC’est le rôle du design narratif chez Wharf : relier votre identité, votre intention et la manière dont votre public peut les comprendre."
+      },
+      "corporate-film-approach-list-intro": {
+        "label": "FILM CORPORATE — approach list intro",
+        "value": "Nous vous accompagnons pour :"
+      },
+      "corporate-film-approach-items": {
+        "label": "FILM CORPORATE — approach items",
+        "value": "préciser le message et le public du film ;\nrecueillir les faits, les paroles et les situations utiles ;\nconstruire une progression et un scénario ;\nchoisir les images et le dispositif de production ;\npréparer les versions adaptées à vos usages."
+      },
+      "corporate-film-approach-end": {
+        "label": "FILM CORPORATE — approach end",
+        "value": "Le travail éditorial donne une direction à la réalisation. Le cadrage, le son, le rythme et le montage prolongent cette intention."
+      },
+      "corporate-film-diagram-caption": {
+        "label": "FILM CORPORATE — diagram caption",
+        "value": "Du sujet aux versions diffusées : une intention suivie à chaque étape."
+      },
+      "corporate-film-formats-title": {
+        "label": "FILM CORPORATE — formats title",
+        "value": "Quel film corporate pour votre communication ?"
+      },
+      "corporate-film-format-1-title": {
+        "label": "FILM CORPORATE — format 1 title",
+        "value": "Présenter votre activité à vos clients et partenaires"
+      },
+      "corporate-film-format-1-text": {
+        "label": "FILM CORPORATE — format 1 text",
+        "value": "Une offre complexe, un savoir-faire industriel, une organisation peu visible : le film de présentation d’entreprise permet d’en montrer les personnes, les gestes et les applications.\n\nNous construisons le récit autour de ce que votre public doit comprendre pour situer votre activité et poursuivre l’échange avec vous."
+      },
+      "corporate-film-format-2-title": {
+        "label": "FILM CORPORATE — format 2 title",
+        "value": "Faire entendre une vision ou une parole dirigeante"
+      },
+      "corporate-film-format-2-text": {
+        "label": "FILM CORPORATE — format 2 text",
+        "value": "Une conviction, une orientation stratégique ou une décision mérite un propos préparé.\n\nNous travaillons le fil du récit, les questions et les situations de tournage pour faire émerger une parole précise, dans laquelle les personnes filmées puissent se reconnaître."
+      },
+      "corporate-film-format-3-title": {
+        "label": "FILM CORPORATE — format 3 title",
+        "value": "Accompagner une transformation et faire découvrir les métiers"
+      },
+      "corporate-film-format-3-text": {
+        "label": "FILM CORPORATE — format 3 text",
+        "value": "Pour les DRH et les directions de la communication interne, un film peut expliquer un changement, présenter des métiers ou accompagner l’arrivée de nouveaux collaborateurs.\n\nNous partons des questions des équipes et des situations qu’elles connaissent. Le film peut ensuite être associé à une rencontre, une présentation ou des ressources permettant de prolonger le dialogue."
+      },
+      "corporate-film-method-title": {
+        "label": "FILM CORPORATE — method title",
+        "value": "Comment se déroule la production de votre film ?"
+      },
+      "corporate-film-step-1-title": {
+        "label": "FILM CORPORATE — step 1 title",
+        "value": "Définir le sujet, les usages et le périmètre"
+      },
+      "corporate-film-step-1-text": {
+        "label": "FILM CORPORATE — step 1 text",
+        "value": "Nous clarifions votre objectif, vos publics, les messages prioritaires et les éléments disponibles. Nous précisons les usages : site, rendez-vous commercial, événement, communication interne ou réseaux sociaux."
+      },
+      "corporate-film-step-1-client": {
+        "label": "FILM CORPORATE — step 1 client",
+        "value": "Partager le contexte, identifier les interlocuteurs et préciser vos contraintes de calendrier et de budget."
+      },
+      "corporate-film-step-2-title": {
+        "label": "FILM CORPORATE — step 2 title",
+        "value": "Construire le scénario et préparer la réalisation"
+      },
+      "corporate-film-step-2-text": {
+        "label": "FILM CORPORATE — step 2 text",
+        "value": "Nous proposons un angle et une progression. Selon le projet, cette préparation prend la forme d’un scénario, d’une trame d’entretien ou d’un storyboard.\n\nNous identifions les personnes à filmer, les lieux, les images existantes et les autorisations à prévoir."
+      },
+      "corporate-film-step-2-client": {
+        "label": "FILM CORPORATE — step 2 client",
+        "value": "Vérifier l’exactitude du contenu, organiser les validations internes et faciliter l’accès aux personnes et aux lieux."
+      },
+      "corporate-film-step-3-title": {
+        "label": "FILM CORPORATE — step 3 title",
+        "value": "Produire les images adaptées au récit"
+      },
+      "corporate-film-step-3-text": {
+        "label": "FILM CORPORATE — step 3 text",
+        "value": "Le dispositif découle du sujet : tournage, interviews, images de métier, motion design ou création IA lorsque celle-ci apporte une contribution pertinente.\n\nLes éléments qui doivent représenter fidèlement votre activité sont identifiés en préparation. Les séquences imaginées ou générées font l’objet de choix explicites."
+      },
+      "corporate-film-step-3-client": {
+        "label": "FILM CORPORATE — step 3 client",
+        "value": "Coordonner les disponibilités et signaler les contraintes de confidentialité ou de fonctionnement des sites."
+      },
+      "corporate-film-step-4-title": {
+        "label": "FILM CORPORATE — step 4 title",
+        "value": "Monter, ajuster et préparer la diffusion"
+      },
+      "corporate-film-step-4-text": {
+        "label": "FILM CORPORATE — step 4 text",
+        "value": "Le montage organise la progression du film. Nous travaillons les images, la parole, le son et les éléments graphiques, puis préparons les versions convenues."
+      },
+      "corporate-film-step-4-client": {
+        "label": "FILM CORPORATE — step 4 client",
+        "value": "Transmettre des retours regroupés et valider les étapes prévues au calendrier."
+      },
+      "corporate-film-client-label": {
+        "label": "FILM CORPORATE — client label",
+        "value": "Votre participation"
+      },
+      "corporate-film-method-end": {
+        "label": "FILM CORPORATE — method end",
+        "value": "Pour préparer votre planning, comptez un repère de 4 à 6 semaines, selon le périmètre et les disponibilités. Le devis précise le film principal, les déclinaisons, les formats, les langues et les sous-titres attendus."
+      },
+      "corporate-film-demo-title": {
+        "label": "FILM CORPORATE — demo title",
+        "value": "Des projets pour voir comment le récit prend forme"
+      },
+      "corporate-film-demo-disclaimer": {
+        "label": "FILM CORPORATE — demo disclaimer",
+        "value": "Les deux scénarios suivants sont des cas types fictifs, construits pour illustrer des situations de communication B2B. Ils ne décrivent pas des missions réalisées ni des résultats mesurés."
+      },
+      "corporate-film-demo-problem-label": {
+        "label": "FILM CORPORATE — demo problem label",
+        "value": "Le problème à résoudre"
+      },
+      "corporate-film-demo-story-label": {
+        "label": "FILM CORPORATE — demo story label",
+        "value": "Le choix narratif envisagé"
+      },
+      "corporate-film-demo-use-label": {
+        "label": "FILM CORPORATE — demo use label",
+        "value": "L’usage et l’impact à examiner"
+      },
+      "corporate-film-demo-1-title": {
+        "label": "FILM CORPORATE — demo 1 title",
+        "value": "Cas type — Industrie : expliquer la place d’un équipement dans un processus"
+      },
+      "corporate-film-demo-1-problem": {
+        "label": "FILM CORPORATE — demo 1 problem",
+        "value": "Un fabricant de systèmes industriels doit présenter une offre technique à des acheteurs, des responsables d’exploitation et des directions générales. Les caractéristiques du produit sont documentées, mais son rôle dans l’installation reste difficile à se représenter."
+      },
+      "corporate-film-demo-1-story": {
+        "label": "FILM CORPORATE — demo 1 story",
+        "value": "Partir d’une situation d’utilisation : quel besoin apparaît, où intervient l’équipement et avec quels autres éléments fonctionne-t-il ?\n\nLe film pourrait associer une parole d’expert, des images tournées dans l’atelier et une animation permettant de situer les relations entre les composants. Les informations techniques seraient validées par les personnes compétentes."
+      },
+      "corporate-film-demo-1-use": {
+        "label": "FILM CORPORATE — demo 1 use",
+        "value": "Le film servirait de support sur la page de l’offre et lors des échanges commerciaux. La première vérification porterait sur la compréhension : les interlocuteurs savent-ils expliquer le rôle du système et identifier les questions à approfondir ?"
+      },
+      "corporate-film-demo-2-title": {
+        "label": "FILM CORPORATE — demo 2 title",
+        "value": "Cas type — Conseil : rendre une nouvelle organisation compréhensible"
+      },
+      "corporate-film-demo-2-problem": {
+        "label": "FILM CORPORATE — demo 2 problem",
+        "value": "Un cabinet de conseil rapproche plusieurs expertises pour constituer ses équipes de mission. Les collaborateurs doivent comprendre les nouveaux rôles, les passages de relais et les décisions qui restent à préciser."
+      },
+      "corporate-film-demo-2-story": {
+        "label": "FILM CORPORATE — demo 2 story",
+        "value": "Suivre le parcours d’une mission pour montrer comment les contributions s’articulent. Une prise de parole de la direction expliquerait le cap ; des situations de travail permettraient d’en discuter les conséquences concrètes.\n\nLe récit distinguerait les décisions arrêtées des modalités encore ouvertes à l’échange."
+      },
+      "corporate-film-demo-2-use": {
+        "label": "FILM CORPORATE — demo 2 use",
+        "value": "Le film pourrait ouvrir des réunions d’équipe, accompagné d’une FAQ actualisée. Les échanges permettraient de vérifier si les collaborateurs identifient leurs interlocuteurs et comprennent les nouvelles étapes du travail collectif."
+      },
+      "corporate-film-projects-title": {
+        "label": "FILM CORPORATE — projects title",
+        "value": "Voir notre méthode narrative dans les réalisations de Wharf"
+      },
+      "corporate-film-projects-intro": {
+        "label": "FILM CORPORATE — projects intro",
+        "value": "Deux créations visibles dans WORK donnent à voir des choix d’écriture et de réalisation :"
+      },
+      "corporate-film-project-1-text": {
+        "label": "FILM CORPORATE — project 1 text",
+        "value": "Une création éditoriale de Wharf de 36 secondes. La typographie et le mouvement donnent forme aux sept décisions qui structurent un brief vidéo B2B."
+      },
+      "corporate-film-project-1-alt": {
+        "label": "FILM CORPORATE — project 1 alt",
+        "value": "Un film. Un cap. — image du motion design Wharf sur les décisions qui structurent un brief vidéo."
+      },
+      "corporate-film-project-2-text": {
+        "label": "FILM CORPORATE — project 2 text",
+        "value": "Une fiction d’autopromotion qui utilise une situation familière pour porter une conviction sur la prise de parole des entreprises."
+      },
+      "corporate-film-project-2-alt": {
+        "label": "FILM CORPORATE — project 2 alt",
+        "value": "Image du film de fiction d’autopromotion Wharf « Au café du commerce »."
+      },
+      "corporate-film-projects-end": {
+        "label": "FILM CORPORATE — projects end",
+        "value": "Ces réalisations permettent d’examiner comment une intention devient un récit, puis des images."
+      },
+      "corporate-film-why-title": {
+        "label": "FILM CORPORATE — why title",
+        "value": "Pourquoi confier votre film corporate à Wharf ?"
+      },
+      "corporate-film-why-person-title": {
+        "label": "FILM CORPORATE — why person title",
+        "value": "Une direction de projet identifiée"
+      },
+      "corporate-film-why-person-text": {
+        "label": "FILM CORPORATE — why person text",
+        "value": "Jacques Castel porte la direction du projet et reste votre interlocuteur. Selon le travail à mener, il réunit des professionnels indépendants en écriture, réalisation, image, son ou postproduction.\n\nVous savez qui conduit le projet, quelles compétences interviennent et comment les choix sont discutés."
+      },
+      "corporate-film-comparison-caption": {
+        "label": "FILM CORPORATE — comparison caption",
+        "value": "Vos critères de choix et le fonctionnement de Wharf"
+      },
+      "corporate-film-comparison-heading-1": {
+        "label": "FILM CORPORATE — comparison heading 1",
+        "value": "Votre critère de choix"
+      },
+      "corporate-film-comparison-heading-2": {
+        "label": "FILM CORPORATE — comparison heading 2",
+        "value": "Le fonctionnement de Wharf"
+      },
+      "corporate-film-why-local-title": {
+        "label": "FILM CORPORATE — why local title",
+        "value": "Une agence domiciliée à Paris, des lieux choisis pour le sujet"
+      },
+      "corporate-film-why-local-text": {
+        "label": "FILM CORPORATE — why local text",
+        "value": "Wharf est domiciliée au 122 rue Amelot, 75011 Paris.\n\nLes lieux de tournage se définissent avec vous : locaux de l’entreprise, sites d’activité ou autres lieux pertinents pour le récit. Les déplacements et les contraintes d’accès sont pris en compte dans le devis."
+      },
+      "corporate-film-faq-title": {
+        "label": "FILM CORPORATE — faq title",
+        "value": "Budget, délais et organisation : vos questions"
+      },
+      "corporate-film-question-1": {
+        "label": "FILM CORPORATE — question 1",
+        "value": "Quel est le prix d’un film corporate à Paris ?"
+      },
+      "corporate-film-answer-1": {
+        "label": "FILM CORPORATE — answer 1",
+        "value": "Comptez 4 000 à 8 000 € HT pour un format court ou une interview structurée, et 8 000 à 20 000 € HT pour un film corporate plus complet.\n\nCes montants sont des repères de cadrage. Le devis dépend du périmètre exact.\n\nLe nombre de lieux et de jours de tournage, les moyens techniques, l’animation, les droits et les déclinaisons influencent le budget. Une production multisite ou nécessitant un dispositif particulier peut dépasser ces fourchettes."
+      },
+      "corporate-film-budget-caption": {
+        "label": "FILM CORPORATE — budget caption",
+        "value": "Deux repères pour préparer le budget de votre film"
+      },
+      "corporate-film-budget-heading-1": {
+        "label": "FILM CORPORATE — budget heading 1",
+        "value": "Type de production"
+      },
+      "corporate-film-budget-heading-2": {
+        "label": "FILM CORPORATE — budget heading 2",
+        "value": "Budget indicatif HT"
+      },
+      "corporate-film-budget-heading-3": {
+        "label": "FILM CORPORATE — budget heading 3",
+        "value": "Exemple de périmètre"
+      },
+      "corporate-film-budget-1-type": {
+        "label": "FILM CORPORATE — budget 1 type",
+        "value": "Format court ou interview structurée"
+      },
+      "corporate-film-budget-1-price": {
+        "label": "FILM CORPORATE — budget 1 price",
+        "value": "4 000 à 8 000 €"
+      },
+      "corporate-film-budget-1-scope": {
+        "label": "FILM CORPORATE — budget 1 scope",
+        "value": "Préparation éditoriale, tournage sur un site, images d’illustration, montage et habillage simple."
+      },
+      "corporate-film-budget-2-type": {
+        "label": "FILM CORPORATE — budget 2 type",
+        "value": "Film corporate plus complet"
+      },
+      "corporate-film-budget-2-price": {
+        "label": "FILM CORPORATE — budget 2 price",
+        "value": "8 000 à 20 000 €"
+      },
+      "corporate-film-budget-2-scope": {
+        "label": "FILM CORPORATE — budget 2 scope",
+        "value": "Écriture développée, plusieurs intervenants, dispositif de tournage et postproduction plus élaborés."
+      },
+      "corporate-film-question-2": {
+        "label": "FILM CORPORATE — question 2",
+        "value": "Combien de temps faut-il pour produire un film d’entreprise ?"
+      },
+      "corporate-film-answer-2": {
+        "label": "FILM CORPORATE — answer 2",
+        "value": "Prévoyez généralement 4 à 6 semaines, à partir de l’accord sur le périmètre, pour organiser l’écriture, la préparation, le tournage, le montage et les validations.\n\nCe calendrier suppose que les intervenants soient disponibles et que les retours puissent être regroupés aux étapes convenues. Un projet multisite, plusieurs langues ou une animation importante peuvent nécessiter davantage de temps.\n\nVotre date de diffusion permet de construire les jalons dès le départ."
+      },
+      "corporate-film-question-3": {
+        "label": "FILM CORPORATE — question 3",
+        "value": "Faut-il arriver avec un scénario déjà écrit ?"
+      },
+      "corporate-film-answer-3": {
+        "label": "FILM CORPORATE — answer 3",
+        "value": "Vous pouvez nous présenter un besoin encore ouvert ou un brief déjà structuré.\n\nPour commencer, indiquez ce que le film doit faire comprendre, à qui il s’adresse, où il sera diffusé et à quelle échéance. Ajoutez les ressources disponibles et votre enveloppe budgétaire si elle est définie.\n\nNous déterminons ensuite le travail de conception et de production nécessaire."
+      },
+      "corporate-film-brief-link": {
+        "label": "FILM CORPORATE — brief link",
+        "value": "Préparer votre brief de film"
+      },
+      "corporate-film-question-4": {
+        "label": "FILM CORPORATE — question 4",
+        "value": "Quels droits de diffusion sont prévus et comment encadrez-vous l’IA ?"
+      },
+      "corporate-film-answer-4": {
+        "label": "FILM CORPORATE — answer 4",
+        "value": "Les droits de diffusion sont précisés au contrat, selon les supports, les territoires, la durée et les usages prévus, notamment la diffusion publicitaire. Les autorisations liées aux personnes filmées et les licences des musiques, images et voix sont examinées dans ce cadre.\n\nLa remise des rushes et des fichiers de travail est précisée séparément.\n\nSi une création IA est envisagée, son rôle est défini en préparation. Les conditions d’usage commercial des outils et les ressources qui leur sont confiées sont examinées. Les données confidentielles restent exclues des outils dont le cadre de traitement n’a pas été validé pour le projet.\n\nLes séquences générées sont identifiées dans le travail de conception et ne sont pas présentées comme la captation d’une situation réelle."
+      },
+      "corporate-film-question-5": {
+        "label": "FILM CORPORATE — question 5",
+        "value": "Combien de cycles de retours sont inclus ?"
+      },
+      "corporate-film-answer-5": {
+        "label": "FILM CORPORATE — answer 5",
+        "value": "Notre base de travail prévoit deux allers-retours par étape de validation, notamment sur le scénario ou le storyboard, puis sur le montage. Le devis précise les étapes concernées.\n\nUn aller-retour correspond à un ensemble de commentaires regroupés, suivi d’une nouvelle version. Un interlocuteur côté client rassemble les observations des personnes concernées.\n\nLes demandes qui changent le message, ajoutent un tournage ou modifient un élément déjà validé sont examinées avec leurs conséquences sur le calendrier et le budget. Un éventuel complément est convenu avant sa réalisation."
+      },
+      "corporate-film-closing-title": {
+        "label": "FILM CORPORATE — closing title",
+        "value": "Parlons de ce que votre film doit faire comprendre"
+      },
+      "corporate-film-closing-text": {
+        "label": "FILM CORPORATE — closing text",
+        "value": "Présenter une activité, porter une conviction ou accompagner vos équipes : commençons par votre sujet.\n\nPartagez votre public, votre échéance et les ressources dont vous disposez. Ces éléments permettront de préparer une proposition adaptée."
+      },
+      "corporate-film-closing-cta": {
+        "label": "FILM CORPORATE — closing cta",
+        "value": "Présenter votre projet de film corporate"
+      },
+      "corporate-film-offer-link": {
+        "label": "FILM CORPORATE — offer link",
+        "value": "Production de films corporate à Paris"
+      },
+      "corporate-film-film-situation-link": {
+        "label": "FILM CORPORATE — film situation link",
+        "value": "Concevoir et produire votre film corporate"
+      },
+      "corporate-film-change-situation-link": {
+        "label": "FILM CORPORATE — change situation link",
+        "value": "Un film pour accompagner une transformation"
+      },
+      "corporate-film-article-brief-before": {
+        "label": "FILM CORPORATE — article brief before",
+        "value": "Pour passer du brief à la réalisation, découvrez notre accompagnement en "
+      },
+      "corporate-film-article-brief-anchor": {
+        "label": "FILM CORPORATE — article brief anchor",
+        "value": "production de films corporate à Paris"
+      },
+      "corporate-film-article-brief-after": {
+        "label": "FILM CORPORATE — article brief after",
+        "value": ", du cadrage du sujet aux versions prêtes à diffuser."
+      },
+      "corporate-film-article-tournage-before": {
+        "label": "FILM CORPORATE — article tournage before",
+        "value": "Notre approche de la "
+      },
+      "corporate-film-article-tournage-anchor": {
+        "label": "FILM CORPORATE — article tournage anchor",
+        "value": "production d’un film corporate et de ses déclinaisons"
+      },
+      "corporate-film-article-tournage-after": {
+        "label": "FILM CORPORATE — article tournage after",
+        "value": " intègre ces usages dès l’écriture, pour préparer les paroles, les images et les versions nécessaires."
+      },
+      "corporate-film-article-change-before": {
+        "label": "FILM CORPORATE — article change before",
+        "value": "Un "
+      },
+      "corporate-film-article-change-anchor": {
+        "label": "FILM CORPORATE — article change anchor",
+        "value": "film corporate pour accompagner une transformation"
+      },
+      "corporate-film-article-change-after": {
+        "label": "FILM CORPORATE — article change after",
+        "value": " peut donner à voir les situations concernées et préparer le dialogue avec les équipes."
+      },
+      "corporate-film-comparison-1-criterion": {
+        "label": "FILM CORPORATE — critère 1",
+        "value": "Compréhension du sujet"
+      },
+      "corporate-film-comparison-1-text": {
+        "label": "FILM CORPORATE — fonctionnement 1",
+        "value": "Un cadrage stratégique et éditorial avant la production."
+      },
+      "corporate-film-comparison-2-criterion": {
+        "label": "FILM CORPORATE — critère 2",
+        "value": "Cohérence du film"
+      },
+      "corporate-film-comparison-2-text": {
+        "label": "FILM CORPORATE — fonctionnement 2",
+        "value": "Une intention suivie du scénario jusqu’au montage."
+      },
+      "corporate-film-comparison-3-criterion": {
+        "label": "FILM CORPORATE — critère 3",
+        "value": "Agilité du dispositif"
+      },
+      "corporate-film-comparison-3-text": {
+        "label": "FILM CORPORATE — fonctionnement 3",
+        "value": "Des compétences et des moyens réunis selon le projet."
+      },
+      "corporate-film-comparison-4-criterion": {
+        "label": "FILM CORPORATE — critère 4",
+        "value": "Choix des images"
+      },
+      "corporate-film-comparison-4-text": {
+        "label": "FILM CORPORATE — fonctionnement 4",
+        "value": "Tournage, animation et IA examinés selon le récit et la fidélité attendue."
+      },
+      "corporate-film-comparison-5-criterion": {
+        "label": "FILM CORPORATE — critère 5",
+        "value": "Organisation de la relation"
+      },
+      "corporate-film-comparison-5-text": {
+        "label": "FILM CORPORATE — fonctionnement 5",
+        "value": "Un interlocuteur identifié et des étapes de validation définies ensemble."
+      },
+      "corporate-film-diagram-1-title": {
+        "label": "FILM CORPORATE — schéma étape 1",
+        "value": "Cadrer"
+      },
+      "corporate-film-diagram-1-text": {
+        "label": "FILM CORPORATE — schéma détail 1",
+        "value": "Le public, le message, les usages."
+      },
+      "corporate-film-diagram-2-title": {
+        "label": "FILM CORPORATE — schéma étape 2",
+        "value": "Écrire"
+      },
+      "corporate-film-diagram-2-text": {
+        "label": "FILM CORPORATE — schéma détail 2",
+        "value": "Un angle et une progression."
+      },
+      "corporate-film-diagram-3-title": {
+        "label": "FILM CORPORATE — schéma étape 3",
+        "value": "Produire"
+      },
+      "corporate-film-diagram-3-text": {
+        "label": "FILM CORPORATE — schéma détail 3",
+        "value": "Les images et les paroles utiles."
+      },
+      "corporate-film-diagram-4-title": {
+        "label": "FILM CORPORATE — schéma étape 4",
+        "value": "Diffuser"
+      },
+      "corporate-film-diagram-4-text": {
+        "label": "FILM CORPORATE — schéma détail 4",
+        "value": "Les versions adaptées à chaque usage."
       }
     }
   }

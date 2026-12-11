@@ -126,3 +126,22 @@ Les 41 textes et métadonnées se modifient dans **Pages du site → Textes comm
 Le script `cms/scripts/add-agency.cjs` et le fichier `cms/src/data/agency-texts.json` reprennent la procédure additive du manifeste : installer les seuls repères `agency-` manquants dans les contrats source et compilé de Strapi, redémarrer avec son Node 22 dédié pour charger le contrat, puis exécuter le script depuis le projet serveur avec le JSON et un chemin de sauvegarde privé neuf. Il préserve les textes existants et refuse une publication si un autre brouillon global a été modifié. Ne pas remplacer les contrats complets du serveur par une ancienne copie locale.
 
 La page possède sa canonique de production, un AboutPage, une Person reliée à Wharf et un fil d’Ariane. Elle est ajoutée au sitemap et au périmètre de mesure soumis au consentement. Après le premier déploiement du frontend, publier les textes dans Strapi suffit pour les modifications éditoriales.
+
+
+## Film corporate à Paris
+
+La page `/film-corporate-paris` traite la production de films corporate B2B. La page audiovisuelle générale reste le point d’entrée pour les différents formats. Les trois autres pages piliers restent à rédiger avant publication ; aucune route vide n’est créée.
+
+Ses 123 textes et métadonnées se modifient dans **Pages du site → Textes communs / global**, blocs **FILM CORPORATE —**, repères `corporate-film-`. Séparer les paragraphes par une ligne vide, sans HTML. Les cinq réponses alimentent à la fois la FAQ visible et le JSON-LD `FAQPage` : le tableau budgétaire reste dans la page visible uniquement. Les montants sont des repères de cadrage ; les exemples Industrie et Conseil sont explicitement fictifs. L’adresse est une domiciliation. Les visuels proviennent des deux réalisations publiées, sans localisation de prise de vue supposée.
+
+Le maillage des trois articles est défini dans `app/lib/corporate-film.ts` avec leurs slugs, thèmes et ancres de sections vérifiés. Les phrases et ancres se modifient dans les mêmes textes communs (`article-brief`, `article-tournage`, `article-change`). Ce complément de navigation ne réécrit pas les articles et conserve leurs dates éditoriales et leurs URLs. Le lien vers « Au café du commerce » est réservé au portfolio et à cette page d’offre ; il n’est pas ajouté aux articles.
+
+Installation : ajouter uniquement les repères `corporate-film-` manquants de `cms/src/data/corporate-film-texts.json` aux contrats source et compilé du Strapi existant, sauvegarder les contrats et la base dans un répertoire privé, puis redémarrer Strapi avec son runtime Node 22 dédié. Ne jamais remplacer les contrats complets par une ancienne copie locale. Exécuter ensuite depuis `/var/www/wharf-strapi` :
+
+```sh
+NODE_ENV=production /opt/wharf-node22/current/bin/node scripts/add-corporate-film.cjs src/data/corporate-film-texts.json /root/wharf-maintenance/film-corporate-20261211/global-avant-import.json
+```
+
+Le script ajoute les seuls blocs manquants et sauvegarde le contenu publié avant ajout. Il refuse de publier un autre brouillon global, vérifie le contrat compilé et peut reprendre sa propre mise à jour interrompue. Il ne crée ni modèle ni accès API. Les deux réalisations sont chargées depuis le portfolio publié. Le sitemap et la liste des routes publiques mesurables incluent la nouvelle page ; le consentement audience reste requis.
+
+Le type Schema.org FAQPage décrit la FAQ sans promesse de résultat enrichi. Google a retiré l’affichage enrichi FAQ le 7 mai 2026 ([journal Search Central](https://developers.google.com/search/updates), consulté le 11 décembre 2026).

@@ -50,6 +50,7 @@ export default async function Offers({ compact = false }: { compact?: boolean })
               {!compact && <ContextLinks links={offerNeeds(`/work#${offer.id}`)} label="Votre point de départ" />}
               <a className="card-split-link" href={offer.id === 'video' ? '/agence-audiovisuelle-paris' : compact ? `/work#${offer.id}` : contactHref(`/work#${offer.id}`)}>
                 {offer.id === 'video' ? t('video-paris-offer-link') : compact ? 'Explorer cette expertise' : 'Parlons de votre projet'} {t("components-Offers-5")}</a>
+              {!compact && offer.id === "video" && <a className="card-split-link context-offer-contact" href="/film-corporate-paris">{t("corporate-film-offer-link")} →</a>}
               {!compact && offer.id === "video" && <a className="card-split-link context-offer-contact" href={contactHref("/work#video")}>Parlons de votre film →</a>}
             </article>
           ))}
