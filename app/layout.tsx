@@ -1,3 +1,4 @@
+import './lib/fonts/ibm-plex-sans.css';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Suspense } from 'react';
 import { defaultMetadata } from './lib/metadata';
