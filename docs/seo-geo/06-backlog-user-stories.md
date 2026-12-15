@@ -8,14 +8,14 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 | ID | Sujet | Prio | État après Phase 1 | Dépendances / décision |
 |---|---|---|---|---|
 | T-01 | Redirection www → apex (A-01) | P0 | Constat vérifié | **[D]** Nginx, hors dépôt |
-| T-02 | `npm run lint` fonctionnel (A-05) | P0 | Constat vérifié | Compatibilité ESLint / Next 16 |
-| T-03 | Script `npm test` (A-06) | P2 | Constat vérifié | — |
+| T-02 | `npm run lint` fonctionnel (A-05) | P0 | **Fait en Phase 2** (`eslint .`, 0 erreur, 44 avertissements de dette existante) | Compatibilité ESLint / Next 16 |
+| T-03 | Script `npm test` (A-06) | P2 | **Fait en Phase 2** (`node --test tests/*.test.cjs`, 82/82) | — |
 | T-04 | Slugs `/work/<slug>` + 301 (A-02) | P1 | Constat vérifié | **[D]** migration |
 | T-05 | Stratégie de cache / revalidation (A-03) | P1 | Constat vérifié ; impact à mesurer | Webhook Strapi, mesures de perf |
 | T-06 | Livraison vidéo : cache long, repli obsolète (A-08) | P1 | Constat vérifié | Nginx/Strapi uploads |
 | T-07 | Mesure Core Web Vitals (labo + terrain) | P0 | **Non fait** | **[D]** accès CrUX / Search Console / PageSpeed |
 | T-08 | Comparaison rendu HTML initial vs JS | P1 | **Non fait** | Navigateur headless |
-| T-09 | Crawl des liens internes cassés | P1 | Partiel (liens comptés, non testés) | — |
+| T-09 | Crawl des liens internes cassés | P1 | **Fait en Phase 2** : 106 cibles internes testées sur 54 pages, 0 cassée (`tools/check-links.py`) | — |
 | T-10 | Vérification FAQPage vs contenu visible (A-09) | P2 | À faire | — |
 | T-11 | Métadonnées mineures (A-10) | P2 | Constat vérifié | Validation éditoriale |
 | T-12 | Fichier `page.tsx` racine (A-07) | P2 | Hypothèse | Vérifier les imports |

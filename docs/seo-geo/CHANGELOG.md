@@ -1,3 +1,14 @@
+# Changelog
+
+## 2026-12-15 — Phase 2 (fondations, lot sans décision préalable)
+
+Modifié : `package.json` (scripts `lint`, `test`), `.eslintrc.json` ; ajouté : `docs/seo-geo/tools/check-links.py`.
+- **T-02** `npm run lint` : `next lint` n'existe plus sous Next 16 → `eslint .`. Les règles `no-explicit-any`, `no-unused-vars`, `no-unescaped-entities` passent en avertissement (dette existante, non corrigée) ; `cms/`, `public/` et fichiers parasites ignorés. Résultat : 0 erreur, 44 avertissements. Aucune dépendance ajoutée.
+- **T-03** `npm test` ajouté : 82/82 réussis.
+- **T-09** 106 cibles internes (pages, assets, images optimisées) sur les 54 URL du sitemap : 0 cassée. Limite : liens externes non testés.
+- **Non fait, dépend d'une décision** : T-01 (Nginx), T-04 (migration slugs), T-05, T-06, T-07 (accès CrUX/Search Console). **T-08** (rendu JS) non fait faute de navigateur headless dans ce lot.
+- Aucun contenu, modèle Strapi, déploiement ni merge.
+
 # CHANGELOG — Programme SEO / GEO
 
 ## 2026-12-15 — Phase 1 : diagnostic (aucune modification fonctionnelle)
