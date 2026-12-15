@@ -7,7 +7,7 @@ import { WebPageJsonLd } from '../components/JsonLd';
 import type { Metadata } from 'next';
 import { getWe } from '../lib/strapi';
 import { generateMetadataFromStrapi } from '../lib/metadata';
-import { getPublishedProjects } from '../lib/projects';
+import { getPublishedProjects, projectPath } from '../lib/projects';
 import { CAFE_PROJECT_ID } from '../lib/project-editorial';
 
 export const dynamic = 'force-dynamic';
@@ -162,7 +162,7 @@ export default async function WePage() {
         <h2>{t("we-page-54")}</h2>
         <p>{t("we-page-55")}</p>
         <p>{t("we-page-56")}</p>
-        <a href={`/work/${cafeProject.documentId}`} className="card-split-link">{t("we-page-57")}</a>
+        <a href={projectPath(cafeProject)} className="card-split-link">{t("we-page-57")}</a>
       </div></section>}
 
       <section className="editorial-section" aria-labelledby="we-manifesto-title"><div className="we-pillars-container">

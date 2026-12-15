@@ -7,7 +7,8 @@ Modifié : `package.json` (scripts `lint`, `test`), `.eslintrc.json` ; ajouté :
 - **T-03** `npm test` ajouté : 82/82 réussis.
 - **T-09** 106 cibles internes (pages, assets, images optimisées) sur les 54 URL du sitemap : 0 cassée. Limite : liens externes non testés.
 - **T-01** Redirection 301 `www.bywharf.com/*` → `https://bywharf.com/*` ajoutée dans `next.config.mjs` (`redirects()`), avec test (83/83). Nginx non modifié. **[H]** Elle suppose que Nginx transmet l'en-tête `Host` d'origine (c'est déjà le cas du HSTS scopé par hôte) ; à vérifier après déploiement avec `curl -sI https://www.bywharf.com/`. Rollback : retirer le bloc `redirects()`.
-- **Non fait, dépend d'une décision** : T-04 (migration slugs), T-05, T-06, T-07 (accès CrUX/Search Console). **T-08** (rendu JS) non fait faute de navigateur headless dans ce lot.
+- **T-04** URL des réalisations par slug : `/work/<slug>` devient l'URL canonique (page, canonical, JSON-LD, sitemap, maillage interne, navigation précédent/suivant). Une ancienne URL `/work/<documentId>` est redirigée de façon permanente (308, équivalent d'un 301 pour Google) vers le slug. Slugs déjà présents en production pour les 3 réalisations (`production-ia`, `un-film-commence-par-des-decisions`, `au-cafe-du-commerce`) : **aucune migration de données ni modification Strapi**. Les identifiants de mesure (`film_play`) restent basés sur le `documentId` pour garder la continuité des données Umami. 85/85 tests, `tsc` sans erreur.
+- **Non fait, dépend d'une décision** :  (migration slugs), T-05, T-06, T-07 (accès CrUX/Search Console). **T-08** (rendu JS) non fait faute de navigateur headless dans ce lot.
 - Aucun contenu, modèle Strapi, déploiement ni merge.
 
 # CHANGELOG — Programme SEO / GEO

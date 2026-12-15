@@ -28,7 +28,7 @@ test('five plain-text FAQ answers share the visible copy, without a table or inv
 
 const page = edits => load('app/film-corporate-paris/page.tsx', {
   'app/lib/cms-content.ts': { getPageCopy: async () => ({ ...copy, text: key => edits?.[key] ?? copy.text(key) }) },
-  'app/lib/projects.ts': { getPublishedProjects: async () => [
+  'app/lib/projects.ts': { projectPath: p => `/work/${p.slug || p.documentId}`, getPublishedProjects: async () => [
     { documentId: 'rk7g1j5tjtahxx7l4khcntm4', titre: 'Un film commence par des décisions' },
     { documentId: 'j0pkln92345g7343c6ctpdgv', titre: 'Au café du commerce' },
   ] },

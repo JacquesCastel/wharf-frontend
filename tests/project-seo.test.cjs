@@ -41,8 +41,8 @@ test('the portfolio renderer uses SEO overrides without changing the H1 or media
       react: { ...React, cache: fn => fn },
       'next/image': props => React.createElement('img', { src: props.src, alt: props.alt }),
       'next/link': props => React.createElement('a', { href: props.href }, props.children),
-      'next/navigation': { notFound() { throw new Error('not found'); } },
-      'app/lib/projects.ts': { getPublishedProjects: async () => [project], projectMediaUrl: path => new URL(path, 'https://admin.bywharf.com').toString() },
+      'next/navigation': { notFound() { throw new Error('not found'); }, permanentRedirect(path) { throw new Error('REDIRECT ' + path); } },
+      'app/lib/projects.ts': { projectPath: p => `/work/${p.slug || p.documentId}`, getPublishedProjects: async () => [project], projectMediaUrl: path => new URL(path, 'https://admin.bywharf.com').toString() },
       'app/components/ScrollMotion.tsx': () => null,
       'app/components/EditorialMark.tsx': () => null,
     });
@@ -55,4 +55,45 @@ test('the portfolio renderer uses SEO overrides without changing the H1 or media
     assert.ok(!html.includes('<h1>Titre SEO</h1>'));
     assert.match(html, /Méta-description personnalisée/);
   } finally { global.fetch = originalFetch; }
+});
+
+test('project URLs resolve by slug, and legacy documentId URLs redirect permanently to the slug', async () => {
+  const docId = 'rk7g1j5tjtahxx7l4khcntm4';
+  const project = { documentId: docId, slug: 'un-film-commence-par-des-decisions', titre: 'Titre visible', description_courte: 'Résumé', contenu: [], publishedAt: '2026-10-06' };
+  const urls = [];
+  const originalFetch = global.fetch;
+  global.fetch = async url => {
+    urls.push(String(url));
+    const u = String(url);
+    if (u.includes('/api/projets?')) return { ok: true, status: 200, json: async () => ({ data: u.includes(project.slug) ? [project] : [] }) };
+    return u.includes(`/api/projets/${docId}`) ? { ok: true, status: 200, json: async () => ({ data: project }) } : { ok: false, status: 404, json: async () => ({}) };
+  };
+  try {
+    const module = load('app/work/[id]/page.tsx', {
+      react: { ...React, cache: fn => fn },
+      'next/image': props => React.createElement('img', { src: props.src, alt: props.alt }),
+      'next/link': props => React.createElement('a', { href: props.href }, props.children),
+      'next/navigation': { notFound() { throw new Error('not found'); }, permanentRedirect(path) { throw new Error('REDIRECT ' + path); } },
+      'app/lib/projects.ts': { projectPath: p => `/work/${p.slug || p.documentId}`, getPublishedProjects: async () => [project], projectMediaUrl: path => path },
+      'app/components/ScrollMotion.tsx': () => null,
+      'app/components/EditorialMark.tsx': () => null,
+    });
+    const bySlug = { params: Promise.resolve({ id: project.slug }) };
+    const metadata = await module.generateMetadata(bySlug);
+    assert.equal(metadata.alternates.canonical, `https://bywharf.com/work/${project.slug}`);
+    const html = renderToStaticMarkup(await module.default(bySlug));
+    assert.match(html, /<h1[^>]*>Titre visible<\/h1>/);
+    assert.ok(html.includes(`https://bywharf.com/work/${project.slug}`));
+    assert.ok(!html.includes(`/work/${docId}`));
+    assert.ok(urls[0].includes('/api/projets?'), 'slug is looked up through the collection filter first');
+    await assert.rejects(module.default({ params: Promise.resolve({ id: docId }) }), new Error(`REDIRECT /work/${project.slug}`));
+    await assert.rejects(module.default({ params: Promise.resolve({ id: 'inconnu' }) }), /not found/);
+  } finally { global.fetch = originalFetch; }
+});
+
+test('projectPath prefers the slug and falls back to the documentId', () => {
+  const { projectPath } = load('app/lib/projects.ts', { react: { ...React, cache: fn => fn } });
+  assert.equal(projectPath({ documentId: 'abc', slug: 'mon-film' }), '/work/mon-film');
+  assert.equal(projectPath({ documentId: 'abc', slug: '' }), '/work/abc');
+  assert.equal(projectPath({ documentId: 'abc' }), '/work/abc');
 });

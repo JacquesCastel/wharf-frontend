@@ -7,12 +7,17 @@ const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://admin.bywharf.
 export interface PublishedProject {
   id: number;
   documentId: string;
+  slug?: string;
   titre: string;
   type?: string;
   categories?: PortfolioCategory[];
   description_courte?: string;
   updatedAt?: string;
   vignette?: { url: string; alternativeText?: string; width?: number; height?: number };
+}
+// Canonical public path: readable slug when Strapi has one, documentId otherwise.
+export function projectPath(project: { documentId: string; slug?: string | null }): string {
+  return `/work/${encodeURIComponent(project.slug || project.documentId)}`;
 }
 export function projectMediaUrl(path: string): string {
   return new URL(path, STRAPI_URL).toString();
@@ -42,7 +47,7 @@ export const getPublishedProjects = cache(async (): Promise<PublishedProject[] |
         }
         const editorial = getProjectEditorial(project);
         projects.push({
-          id: project.id, documentId: project.documentId, titre: project.titre,
+          id: project.id, documentId: project.documentId, slug: typeof project.slug === 'string' && project.slug ? project.slug : undefined, titre: project.titre,
           categories: projectCategories(project.categories),
           type: editorial?.format ?? project.type, description_courte: getProjectSeo(project).summary,
           updatedAt: editorial?.updatedAt ?? project.updatedAt,

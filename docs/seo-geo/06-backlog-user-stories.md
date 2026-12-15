@@ -10,7 +10,7 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 | T-01 | Redirection www → apex (A-01) | P0 | **Code prêt en Phase 2** (`next.config.mjs`, 301 sur l'hôte `www`) ; actif seulement après déploiement | Validation de déploiement ; à terme, redirection Nginx possible en complément |
 | T-02 | `npm run lint` fonctionnel (A-05) | P0 | **Fait en Phase 2** (`eslint .`, 0 erreur, 44 avertissements de dette existante) | Compatibilité ESLint / Next 16 |
 | T-03 | Script `npm test` (A-06) | P2 | **Fait en Phase 2** (`node --test tests/*.test.cjs`, 82/82) | — |
-| T-04 | Slugs `/work/<slug>` + 301 (A-02) | P1 | Constat vérifié | **[D]** migration |
+| T-04 | Slugs `/work/<slug>` + redirection (A-02) | P1 | **Code prêt en Phase 2** (aucun changement de modèle Strapi) ; actif après déploiement | Slug stable côté Strapi ; voir `12-deploiement-rollback.md` §T-04 |
 | T-05 | Stratégie de cache / revalidation (A-03) | P1 | Constat vérifié ; impact à mesurer | Webhook Strapi, mesures de perf |
 | T-06 | Livraison vidéo : cache long, repli obsolète (A-08) | P1 | Constat vérifié | Nginx/Strapi uploads |
 | T-07 | Mesure Core Web Vitals (labo + terrain) | P0 | **Non fait** | **[D]** accès CrUX / Search Console / PageSpeed |

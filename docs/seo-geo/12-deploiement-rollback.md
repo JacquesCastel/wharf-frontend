@@ -42,3 +42,20 @@ Date : 15 décembre 2026. **Aucun déploiement ni merge vers `main` n'a été ef
 - Procédure exacte de restauration (commande, durée) et date de la dernière sauvegarde.
 - Qui a l'autorisation de déclencher le déploiement et la modification de Nginx (redirection www → apex).
 - Environnement de préproduction disponible pour tester Strapi/Next ensemble ?
+
+
+## T-04 — Slugs des réalisations (Phase 2)
+
+**Principe** : l'URL canonique est `/work/<slug>` (champ `slug` existant du modèle `projet`). L'URL `/work/<documentId>` reste servie mais redirige (308) vers le slug ; elle ne doit jamais être retirée. **[FV]** les 3 réalisations publiées ont un slug en production.
+
+**Avant déploiement** : vérifier chaque slug dans Strapi (`/api/projets?fields[0]=slug`). Un projet sans slug garde son URL `documentId` (repli automatique).
+
+**Après déploiement (vérification)** :
+1. `curl -sI https://bywharf.com/work/d3n2ackc10ow3w8i3hd4yt0o` → 308 vers `/work/production-ia` ; idem pour les deux autres.
+2. `curl -s https://bywharf.com/work/production-ia | grep canonical` → URL au slug.
+3. `sitemap.xml` ne contient que des URL au slug ; relancer `tools/crawl-inventory.py` et `tools/check-links.py`.
+4. Search Console : demander l'inspection des 3 URL ; surveiller couverture et impressions 2 à 4 semaines.
+
+**Règle éditoriale [R]** : ne pas modifier un slug publié. Si c'est inévitable, l'ancien slug renvoie 404 (seul le `documentId` est redirigé) : prévoir alors une redirection manuelle.
+
+**Rollback** : `git revert` du commit T-04 et redéploiement ; les URL `documentId` redeviennent canoniques et les URL au slug 404 (ne pas retirer les anciens liens externes avant d'avoir vérifié). Aucune donnée Strapi à restaurer.

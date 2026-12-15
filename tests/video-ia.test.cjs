@@ -47,7 +47,7 @@ test('IA landing page renders one genuine demo image, an HTML diagram, and no fa
   const page = load('app/agence-video-ia-paris/page.tsx', {
     'next/image': props => require('react').createElement('img', props),
     'app/lib/cms-content.ts': { getPageCopy: async () => copy },
-    'app/lib/projects.ts': { getPublishedProjects: async () => [{ documentId: video.videoIaProjectId }] },
+    'app/lib/projects.ts': { projectPath: p => `/work/${p.slug || p.documentId}`, getPublishedProjects: async () => [{ documentId: video.videoIaProjectId }] },
     'app/components/ScrollMotion.tsx': () => null,
   });
   const meta = await page.generateMetadata();
@@ -69,7 +69,7 @@ test('IA landing page renders one genuine demo image, an HTML diagram, and no fa
 test('WORK keeps its IA anchor and exactly the approved concise copy, with both destinations', async () => {
   const Offers = load('app/components/Offers.tsx', {
     'app/lib/cms-content.ts': { getPageCopy: async () => copy, getInsights: async () => ({ articles: [] }), getLiveOffers: async () => [{ id: 'creation-ia', title: 'Création d’images et de films par l’IA' }] },
-    'app/lib/projects.ts': { getPublishedProjects: async () => [] },
+    'app/lib/projects.ts': { projectPath: p => `/work/${p.slug || p.documentId}`, getPublishedProjects: async () => [] },
     'app/components/FogBackdrop.tsx': () => null,
   }).default;
   const html = renderToStaticMarkup(await Offers({}));
