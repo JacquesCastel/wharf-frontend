@@ -59,7 +59,7 @@ Voir `07-modeles-strapi.md`.
 | D-02 | Export Search Console 28 j / 90 j | P0 | **[D]** accès à fournir |
 | D-03 | Événements de mesure | P2 | **Déjà couverts** pour les 4 principaux (voir `10-instrumentation.md`) |
 | G-01 | Cohérence de l'entité Wharf (adresse, zone, profils) | P1 | **Paris déclaré (localité + zone) en Phase 4** ; adresse complète, LocalBusiness et profil YouTube non faits **[D]** |
-| G-02 | `llms.txt` | P2 | Absent (404) — facultatif, non prioritaire |
+| G-02 | `llms.txt` | P2 | **Fait sur la branche, non déployé** (`app/llms.txt/route.ts`) ; effet incertain **[H]**, à mesurer |
 
 ## 5. Séquencement proposé (sous réserve de validation)
 

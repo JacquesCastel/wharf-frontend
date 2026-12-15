@@ -31,7 +31,7 @@ Types présents : Organization, WebSite, WebPage, Service, BreadcrumbList, Colle
 - **Aucune règle par robot** (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended…) n'est déclarée : la politique passe par le signal global. [H] L'effet réel des signaux « Content-Signal » et TDMRep dépend de la prise en compte par chaque opérateur ; à re-vérifier dans leurs documentations officielles à jour.
 - **Décision Wharf déjà prise** (entraînement refusé, recherche et réponses autorisées). **Elle n'est pas modifiée.**
 - **[D]** Souhaite-t-on des règles explicites par robot (indexation / recherche assistée / consultation à la demande / entraînement) en complément ? À ne faire qu'après décision explicite.
-- `llms.txt` : absent (404). Ni obligation, ni garantie ; priorité basse **[D]**.
+- `llms.txt` : absent en production (404) à l'audit ; **ajouté sur la branche (G-02, non déployé)**. **[H]** Aucun moteur majeur n'a confirmé le lire ; l'effet est inconnu, à mesurer avec la baseline GEO avant toute autre couche (versions markdown des pages notamment). Fichier généré depuis les données publiées (liens et descriptions courtes, aucun texte de page dupliqué, brouillons exclus), donc sans risque de dérive ni de contenu dupliqué. Rollback : supprimer `app/llms.txt/` et `app/lib/llms.ts`.
 
 ## 5. Protocole de mesure GEO
 

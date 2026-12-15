@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — G-02 : `llms.txt` (non déployé)
+
+Ajouté : `app/llms.txt/route.ts`, `app/lib/llms.ts`, `tests/llms.test.cjs`. Modifié : `09-strategie-geo.md`, `06-backlog-user-stories.md`.
+- Route dynamique (`/llms.txt`, format llmstxt.org) : présentation de Wharf, pages d'offres, projets et articles **publiés** (liens absolus + description courte), politique d'utilisation des contenus, sitemap. Si Strapi est indisponible, repli sur le socle statique (réponse 200).
+- Aucun contenu de page dupliqué, aucune version markdown. La politique IA (`ai-train=no`) n'est pas modifiée ; le fichier renvoie vers `/utilisation-des-contenus`.
+- Vérifié : 90/90 tests, `tsc` et lint sans erreur, build réussi, serveur local sur données de production (43 liens, brouillons absents). **[H]** effet SEO/GEO inconnu.
+
 ## 2026-12-15 — Phase 5 (recette, GEO, déploiement) — rien de déployé
 
 Modifié : `docs/GEO_BASELINE.md` (8 requêtes de découverte ajoutées, toutes « non testées ») ; `11-recette.md` §5 ; `12-deploiement-rollback.md` (dossier de mise en production) ; ajouté : `16-proposition-ux-accueil.md`.
