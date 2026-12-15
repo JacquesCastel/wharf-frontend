@@ -109,6 +109,17 @@ Aucune modification fonctionnelle n'a été faite. Tout le contenu de ce documen
 ### A-11 — Retrait d'une fausse alerte
 Les H1 « La parole nous engage », « Parlons de votre projet », « Agence audiovisuelle à Paris — production vidéo B2B » sont **corrects** : l'absence d'espace constatée à l'extraction provenait de balises `<br/>`. Aucune anomalie.
 
+## 3 bis. Rendu HTML initial vs rendu JavaScript (T-08, Phase 2)
+
+Méthode **[FV]** : pour chaque page, HTML brut (`fetch`) comparé au DOM après exécution du JavaScript (iframe, Chromium du navigateur intégré, attente 2,5 s) : titre, meta description, canonical, robots, H1, nombre de H2, types JSON-LD, liens, images, mots visibles (hors script/style). Pages : `/`, `/work`, `/work/<documentId>` (IA), `/agence-audiovisuelle-paris`, `/film-corporate-paris`, `/agence-video-ia-paris`, `/insights`, `/insights/video-b2b`, `/we`, `/you`, `/contact`, `/utilisation-des-contenus`.
+
+Résultat **[FV]** :
+- Titre, meta description, canonical, robots, H1 (un seul), nombre de H2, types JSON-LD, liens (href), images : **identiques** dans le HTML initial et après JavaScript, sur toutes les pages.
+- Le JavaScript n'ajoute qu'environ 29 mots, toujours les mêmes : la notice de mesure d'audience (Umami) et un contrôle d'accessibilité. Aucun contenu éditorial, aucun lien ni donnée structurée n'est généré côté client.
+- **Conclusion** : le contenu indexable est entièrement dans le HTML servi ; l'exploration sans JavaScript (et par les robots d'IA qui n'exécutent pas le JS) voit les mêmes pages. Aucune correction nécessaire.
+- Constat annexe **[FV]** : `/work/production-ia` renvoie 404 en production aujourd'hui (la route par slug n'est pas déployée, cf. T-04). C'est attendu avant déploiement ; l'URL `documentId` répond normalement.
+- Limites **[H]** : rendu Googlebot non reproduit (pas d'outil d'inspection d'URL) ; états interactifs (filtres du portfolio, formulaire) non testés.
+
 ## 4. Indexabilité et exploration (US-SEO-002) — synthèse
 
 | Contrôle | Résultat | Statut |
@@ -125,9 +136,9 @@ Les H1 « La parole nous engage », « Parlons de votre projet », « Agence aud
 
 ## 5. Ce que cet audit ne couvre pas encore
 
-- **Rendu après JavaScript** : non comparé au HTML initial.
+- **Rendu après JavaScript** : comparé en Phase 2 (T-08, voir §3 bis). Limite : 9 pages clés, navigateur Chromium intégré, pas le rendu de Googlebot.
 - **Core Web Vitals** : aucune donnée terrain (CrUX/Search Console) ni mesure Lighthouse/PageSpeed en laboratoire n'a été produite. Seul le TTFB a été relevé. **[D]** Autoriser PageSpeed Insights/CrUX et fournir l'export Search Console.
-- **Liens internes sortants** : comptés (HTML initial) mais non vérifiés un à un pour détecter les cassés.
+- **Liens internes sortants** : vérifiés en Phase 2 (T-09) : 106 cibles, 0 cassée. Liens externes non testés.
 - **Données de production Strapi** (brouillons, historique de publication) : aucun accès.
 - **Configuration Nginx** : non consultée.
 

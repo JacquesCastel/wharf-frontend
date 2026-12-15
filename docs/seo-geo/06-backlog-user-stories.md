@@ -14,7 +14,7 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 | T-05 | Stratégie de cache / revalidation (A-03) | P1 | Constat vérifié ; impact à mesurer | Webhook Strapi, mesures de perf |
 | T-06 | Livraison vidéo : cache long, repli obsolète (A-08) | P1 | Constat vérifié | Nginx/Strapi uploads |
 | T-07 | Mesure Core Web Vitals (labo + terrain) | P0 | **Non fait** | **[D]** accès CrUX / Search Console / PageSpeed |
-| T-08 | Comparaison rendu HTML initial vs JS | P1 | **Non fait** | Navigateur headless |
+| T-08 | Comparaison rendu HTML initial vs JS | P1 | **Fait en Phase 2** : aucune différence de contenu indexable (voir `01-audit-technique.md` §3 bis) | Inspection d'URL Googlebot en complément **[D]** |
 | T-09 | Crawl des liens internes cassés | P1 | **Fait en Phase 2** : 106 cibles internes testées sur 54 pages, 0 cassée (`tools/check-links.py`) | — |
 | T-10 | Vérification FAQPage vs contenu visible (A-09) | P2 | À faire | — |
 | T-11 | Métadonnées mineures (A-10) | P2 | Constat vérifié | Validation éditoriale |
