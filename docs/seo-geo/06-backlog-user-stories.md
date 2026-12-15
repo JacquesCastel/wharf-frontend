@@ -12,7 +12,7 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 | T-03 | Script `npm test` (A-06) | P2 | **Fait en Phase 2** (`node --test tests/*.test.cjs`, 82/82) | — |
 | T-04 | Slugs `/work/<slug>` + redirection (A-02) | P1 | **Code prêt en Phase 2** (aucun changement de modèle Strapi) ; actif après déploiement | Slug stable côté Strapi ; voir `12-deploiement-rollback.md` §T-04 |
 | T-05 | Stratégie de cache / revalidation (A-03) | P1 | Constat vérifié ; impact à mesurer | Webhook Strapi, mesures de perf |
-| T-06 | Livraison vidéo : cache long, repli obsolète (A-08) | P1 | Constat vérifié | Nginx/Strapi uploads |
+| T-06 | Livraison vidéo : cache long, repli obsolète (A-08) | P1 | **Repli corrigé en Phase 2** ; cache long des `/uploads/*` **à décider** (serveur) | **[D]** Nginx/Strapi uploads |
 | T-07 | Mesure Core Web Vitals (labo + terrain) | P0 | **Non fait** | **[D]** accès CrUX / Search Console / PageSpeed |
 | T-08 | Comparaison rendu HTML initial vs JS | P1 | **Fait en Phase 2** : aucune différence de contenu indexable (voir `01-audit-technique.md` §3 bis) | Inspection d'URL Googlebot en complément **[D]** |
 | T-09 | Crawl des liens internes cassés | P1 | **Fait en Phase 2** : 106 cibles internes testées sur 54 pages, 0 cassée (`tools/check-links.py`) | — |

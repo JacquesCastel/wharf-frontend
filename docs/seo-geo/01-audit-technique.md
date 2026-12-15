@@ -94,6 +94,8 @@ Aucune modification fonctionnelle n'a été faite. Tout le contenu de ce documen
 - **Fait [FV]** : `app/page.tsx` contient une URL de repli `https://bywharf.com/wp-content/uploads/2025/10/vidintro.mp4` qui renvoie **404**. Elle n'est utilisée que si la vidéo du CMS est absente.
 - **Hypothèse [H]** : l'impact sur le LCP dépend de ce qui est le plus grand élément visible (poster/image ou vidéo) ; à mesurer avec PageSpeed Insights/CrUX.
 - **Solution [R]** : en-têtes de cache longs pour `/uploads/*` (côté Nginx/Strapi), vérification du poster, suppression ou correction du repli.
+- **Phase 2 (T-06) [FV]** : (1) le repli 404 est supprimé : sans vidéo dans le CMS, le héros affiche l'image d'ouverture seule, sans balise `<video>` ni bouton Lecture/Pause (test ajouté). (2) Vérifié en production : la vidéo supporte les requêtes par plage (206), l'image d'ouverture est servie optimisée (AVIF, ~34 Ko pour 1920 px) ; `preload="metadata"` est conservé. Le fichier `app/providers/page(2).tsx` cite aussi l'URL morte mais n'est pas une route.
+- **Reste [D]** : le cache long de `/uploads/*` se règle côté serveur (Strapi ou Nginx), hors de ce dépôt ; voir `12-deploiement-rollback.md` §T-06.
 - **Contrainte du brief** : ne pas dégrader la qualité audiovisuelle ; l'optimisation doit porter sur la livraison (cache, encodage), pas sur la suppression de la vidéo.
 
 ### A-09 — FAQPage sur les pages commerciales — **P2 (vérification)**

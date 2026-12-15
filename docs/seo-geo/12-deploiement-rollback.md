@@ -59,3 +59,24 @@ Date : 15 décembre 2026. **Aucun déploiement ni merge vers `main` n'a été ef
 **Règle éditoriale [R]** : ne pas modifier un slug publié. Si c'est inévitable, l'ancien slug renvoie 404 (seul le `documentId` est redirigé) : prévoir alors une redirection manuelle.
 
 **Rollback** : `git revert` du commit T-04 et redéploiement ; les URL `documentId` redeviennent canoniques et les URL au slug 404 (ne pas retirer les anciens liens externes avant d'avoir vérifié). Aucune donnée Strapi à restaurer.
+
+
+## T-06 — Cache des médias `/uploads/*` (à appliquer côté serveur, non appliqué)
+
+**Constat [FV]** : `https://admin.bywharf.com/uploads/*` renvoie `Cache-Control: max-age=0` (réglage par défaut de Strapi). La vidéo d'accueil pèse 6,96 Mo : chaque visite répétée la re-valide.
+
+**Recommandation [R]** : cache long sur les uploads. Les fichiers Strapi portent un suffixe de hachage (`vidintro_cd72fffaf5.mp4`) ; un fichier remplacé reçoit un autre nom, donc un cache long est sûr.
+
+Exemple Nginx **à relire et appliquer par Wharf** (je ne modifie pas le serveur) :
+
+```nginx
+location /uploads/ {
+    # proxy_pass inchangé
+    proxy_hide_header Cache-Control;
+    add_header Cache-Control "public, max-age=2592000" always;   # 30 jours
+}
+```
+
+Alternative côté Strapi : `maxAge` sur le middleware `strapi::public` (nécessite un `config/middlewares.ts` complet, à tester dans un environnement isolé).
+
+**Vérification** : `curl -sI https://admin.bywharf.com/uploads/<fichier> | grep -i cache-control`. **Rollback** : retirer le bloc et recharger Nginx.

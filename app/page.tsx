@@ -34,7 +34,7 @@ export default async function HomePage() {
   return <main id="main-content" className="wharf-public wharf-home wharf-motion">
     <ScrollMotion />
       <WebPageJsonLd path="/" title={seoCopy.seo.title} description={seoCopy.seo.description} />
-    <FilmHero videoSrc={homeData.hero.video?.url || 'https://bywharf.com/wp-content/uploads/2025/10/vidintro.mp4'}>
+    <FilmHero videoSrc={homeData.hero.video?.url || undefined}>
       <p className="editorial-eyebrow">{t("positioning")}</p>
       <h1 id="home-title" data-scroll-shift="-22">{t("page-10")}<br /><em>{t("page-11")}</em></h1>
       <div className="film-hero-intro">
