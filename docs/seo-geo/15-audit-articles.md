@@ -37,5 +37,5 @@ Aucun des articles listés au brief (coût d'une vidéo, choix d'agence, budget,
 2. Qui relit les articles et selon quels critères (actualité, ton, exactitude) ?
 3. Politique de mise à jour : date de révision visible, historique, et qui valide.
 
-## Entité Wharf (G-01) — en attente de décision [D]
-`areaServed` = France seule, aucune adresse, `sameAs` = Google Maps et LinkedIn ; la page corporate indique pourtant une agence domiciliée à Paris. Avant toute modification des données structurées, Wharf doit décider : déclarer ou non Paris et l'adresse (zone, `LocalBusiness`), ajouter ou non d'autres profils (YouTube…). **Rien n'est modifié** en attendant.
+## Entité Wharf (G-01) — décision prise : déclarer Paris
+Décision de Wharf (15 décembre 2026) : déclarer Paris. **Appliqué** dans `organizationSchema()` : `address` = Paris, FR (localité et pays seulement) et `areaServed` = Paris puis France. **Volontairement non fait** : adresse postale complète et type `LocalBusiness` (l'adresse sur la page corporate est une domiciliation ; la publier en données structurées reste à décider **[D]**), profils supplémentaires (YouTube…). Le JSON-LD des pages Service déclarait déjà Paris. Vérification après déploiement : test de résultats enrichis ou lecture du JSON-LD de `/`. Rollback : `git revert`.

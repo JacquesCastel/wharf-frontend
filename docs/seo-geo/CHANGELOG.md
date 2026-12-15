@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 — Phase 4 (suite) : G-01 Paris
+
+`app/lib/structured-data.ts` : l'Organization déclare `address` (Paris, FR) et `areaServed` Paris + France ; test ajouté. Pas d'adresse postale complète ni de LocalBusiness. Détail et rollback dans `15-audit-articles.md`.
+
 ## 2026-12-15 — Phase 4 (éditorial et maillage, partie sans décision préalable)
 
 Modifié : `app/agence-video-ia-paris/page.tsx`, `app/film-corporate-paris/page.tsx`, tests associés. Ajouté : `15-audit-articles.md`, `15-audit-articles.csv`.
