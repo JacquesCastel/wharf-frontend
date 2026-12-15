@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 — Phase 5 (recette, GEO, déploiement) — rien de déployé
+
+Modifié : `docs/GEO_BASELINE.md` (8 requêtes de découverte ajoutées, toutes « non testées ») ; `11-recette.md` §5 ; `12-deploiement-rollback.md` (dossier de mise en production) ; ajouté : `16-proposition-ux-accueil.md`.
+- **Recette** : build réussi, 88/88 tests, `tsc` et lint sans erreur ; serveur local sur données de production : redirection `www`, redirection `documentId` → slug, canonical, sitemap (54 URL) et JSON-LD vérifiés.
+- **U-01** : proposition UX rédigée, **aucune modification de l'accueil** ; les changements locaux non commités de Wharf n'ont pas été touchés.
+- **D-01** : requêtes ajoutées à la baseline ; aucun test de visibilité réalisé.
+- **Non fait** : Core Web Vitals (T-07), recette manuelle (mobile, clavier, accessibilité), envoi réel du formulaire, déploiement et fusion dans `main`.
+
 ## 2026-12-15 — Phase 4 (suite) : G-01 Paris
 
 `app/lib/structured-data.ts` : l'Organization déclare `address` (Paris, FR) et `areaServed` Paris + France ; test ajouté. Pas d'adresse postale complète ni de LocalBusiness. Détail et rollback dans `15-audit-articles.md`.

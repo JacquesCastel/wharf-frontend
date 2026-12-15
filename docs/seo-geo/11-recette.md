@@ -52,3 +52,23 @@ Réutiliser le lanceur existant (`node:test`) :
 
 ## 4. Régression : jeu de comparaison
 Conserver `02-inventaire-urls.csv` comme référence ; relancer `tools/crawl-inventory.py` après chaque lot et comparer (URL ajoutées/supprimées, title, H1, canonical, statuts).
+
+## 5. Résultats de recette de la branche `feature/seo-geo-phase1` (15 décembre 2026)
+
+Base : `origin/main` @ `5876ed3` + les 9 commits précédents de la branche (jusqu'à `6beccb1`). Environnement : Node v22.20.0 local (le dépôt exige Node ≥ 24.22.1 : **[H]** le comportement sous Node 24 n'est pas vérifié ici), données Strapi de production en lecture, serveur local `next start` sur le port 3199 (arrêté ensuite).
+
+| Contrôle | Résultat |
+|---|---|
+| `npm test` | **88/88** réussis |
+| `npx tsc --noEmit` | aucune erreur |
+| `npm run lint` | 0 erreur, 44 avertissements (dette existante) |
+| `npm run build` | **réussi** (build webpack, toutes les routes générées) |
+| Redirection `www` → apex (en-tête `Host: www.bywharf.com`) | **308** vers `https://bywharf.com/<chemin>` ; l'apex répond 200 |
+| `/work/<documentId>` | **308** vers `/work/<slug>` ; slug inconnu → 404 |
+| Canonical d'une fiche réalisation | `https://bywharf.com/work/<slug>` |
+| Sitemap | 54 URL (comme avant) ; les 3 réalisations au slug |
+| Organization JSON-LD | `address` Paris, FR ; `areaServed` Paris + France |
+| Pages principales (`/`, `/work`, 3 pages commerciales, `/insights`, `/we`, `/you`, `/contact`) | toutes 200 ; blocs « Voir aussi » / lectures contextuelles présents |
+| Vidéo d'accueil | source CMS conservée ; plus d'URL de repli morte |
+
+**Non vérifié [FV négatif]** : Core Web Vitals (T-07, accès manquant) ; recette manuelle mobile/clavier/animations réduites ; formulaire de contact (envoi réel) ; relations Strapi dans l'admin (modèles non déployés) ; accessibilité WCAG 2.2 AA des blocs ajoutés (liens et listes issus de composants existants `ContextLinks`/`ReadingLinks`, non audités à nouveau) ; comparaison inventaire avant/après complète (le crawl de production a été fait avant déploiement, pas sur la branche) ; `tests` de régression sitemap/canonical sur toutes les pages (candidats §3, non écrits).

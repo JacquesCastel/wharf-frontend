@@ -52,10 +52,10 @@ Voir `07-modeles-strapi.md`.
 
 | ID | Sujet | Prio | État |
 |---|---|---|---|
-| U-01 | Lisibilité du positionnement de l'accueil | P1 | **Proposition UX requise** avant modification |
+| U-01 | Lisibilité du positionnement de l'accueil | P1 | **Proposition rédigée** (`16-proposition-ux-accueil.md`) ; en attente de validation, accueil non modifié |
 | U-02 | Parcours article → offre → réalisation → contact | P1 | Analyse à faire (`08-strategie-maillage.md`) |
 | U-03 | Accessibilité WCAG 2.2 AA des composants modifiés | P1 | Par composant |
-| D-01 | Baseline GEO adaptée aux requêtes de découverte du brief | P0 | `GEO_BASELINE.md` existe mais **ne contient pas** les requêtes de découverte (agence audiovisuelle Paris…) : à compléter |
+| D-01 | Baseline GEO adaptée aux requêtes de découverte du brief | P0 | **8 requêtes ajoutées à `GEO_BASELINE.md` (Phase 5)** ; aucun test réalisé |
 | D-02 | Export Search Console 28 j / 90 j | P0 | **[D]** accès à fournir |
 | D-03 | Événements de mesure | P2 | **Déjà couverts** pour les 4 principaux (voir `10-instrumentation.md`) |
 | G-01 | Cohérence de l'entité Wharf (adresse, zone, profils) | P1 | **Paris déclaré (localité + zone) en Phase 4** ; adresse complète, LocalBusiness et profil YouTube non faits **[D]** |

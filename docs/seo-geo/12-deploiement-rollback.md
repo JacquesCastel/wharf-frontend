@@ -91,3 +91,33 @@ Alternative côté Strapi : `maxAge` sur le middleware `strapi::public` (nécess
 **Après** : (1) pages publiques inchangées ; (2) `/api/offres-audiovisuelles` en 403 pour le public ; (3) dans l'admin, les projets existants sont intacts, champs vides ; (4) créer les offres en **brouillon uniquement**.
 
 **Rollback** : restaurer la sauvegarde de la base et redéployer la version précédente de `cms/`. Si des données ont déjà été saisies dans les nouveaux champs, les exporter avant. Supprimer seulement le type `offre-audiovisuelle` est possible tant qu'aucune offre n'est publiée ; les colonnes ajoutées à `projet` sont inoffensives si elles restent.
+
+## Dossier de mise en production (Phase 5) — à valider par Wharf
+
+**Rien n'est déployé.** `origin/main` est inchangé (`5876ed3`, vérifié le 15 décembre 2026). Fusionner dans `main` déclenche le déploiement SSH : cette décision appartient à Wharf.
+
+### Contenu de la branche (par risque croissant)
+| Lot | Effet en production | Risque | Rollback |
+|---|---|---|---|
+| Documentation `docs/seo-geo/` | aucun | nul | — |
+| Scripts `lint`/`test`, config ESLint | aucun (CI/local) | très faible | revert |
+| Maillage pages commerciales | liens ajoutés sur 2 pages | faible | revert |
+| Données structurées Organization (Paris) | JSON-LD modifié | faible | revert |
+| Vidéo d'accueil : suppression du repli mort | aucun tant que la vidéo CMS existe | très faible | revert |
+| Redirection `www` → apex | 308 sur l'hôte `www` | **moyen** : suppose que Nginx transmet `Host` (vérifié en local avec l'en-tête simulé, pas derrière Nginx) | revert |
+| Slugs `/work/<slug>` | URL canoniques changent, anciennes redirigées | **moyen** : indexation à surveiller 2 à 4 semaines | revert |
+| Schémas Strapi (`cms/`) | **aucun** tant que `cms/` n'est pas déployé sur le serveur Strapi | moyen (migration) | voir §Phase 3 |
+
+### Séquence recommandée [R]
+1. Relire la branche ; trancher le sort des modifications locales non commitées de l'accueil (voir `16-proposition-ux-accueil.md`).
+2. Déployer **d'abord** le frontend (tout sauf `cms/`) : le frontend ignore les champs Strapi qui n'existent pas encore.
+3. Contrôles immédiats : `curl -sI https://www.bywharf.com/` (301/308 vers l'apex) ; `curl -sI https://bywharf.com/work/d3n2ackc10ow3w8i3hd4yt0o` (308 vers le slug) ; `https://bywharf.com/sitemap.xml` ; JSON-LD de l'accueil ; relancer `tools/crawl-inventory.py` et `tools/check-links.py` ; comparer avec `02-inventaire-urls.csv`.
+4. Search Console : soumettre le sitemap, inspecter les 3 fiches ; suivre couverture et impressions 2 à 4 semaines.
+5. Le déploiement de `cms/` est un chantier **séparé**, après copie de la base et validation (voir §Phase 3).
+
+### Go / No-go
+- [ ] Tests, `tsc`, build : verts (cf. `11-recette.md` §5).
+- [ ] Wharf valide la branche par écrit.
+- [ ] Un point de retour est identifié (commit précédent déployé : `5876ed3`) et le script de déploiement sait redéployer ce commit.
+- [ ] Plage de déploiement hors pic ; personne pour surveiller 24 h : **No-go**.
+- Limites connues : Node 24 non testé localement ; Core Web Vitals non mesurés (T-07) ; comportement derrière Nginx non observé.
