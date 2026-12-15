@@ -1,9 +1,9 @@
 # Changelog
 
-## 2026-12-15 — T-12 : fichiers `page.tsx` orphelins
+## 2026-12-15 — T-12 : fichiers `page.tsx` orphelins supprimés
 
-Modifié : `01-audit-technique.md` (A-07), `06-backlog-user-stories.md`. Aucun code modifié, aucun fichier supprimé.
-- `page.tsx` (racine) et `app/providers/page(2).tsx` : anciennes maquettes d'accueil, sans import ni route (`/providers` → 404), impact SEO nul. Suppression recommandée, en attente de validation.
+Supprimé : `page.tsx` (racine) et `app/providers/page(2).tsx` (anciennes maquettes d'accueil, sans import ni route, `/providers` → 404, impact SEO nul), après accord de Wharf. Modifié : `.eslintrc.json`, `01-audit-technique.md` (A-07), `06-backlog-user-stories.md`.
+- Effet de bord : le motif `page.tsx` d'`ignorePatterns` excluait tous les `page.tsx` du lint ; retiré, les pages de `app/` sont linté·es (57 avertissements, 0 erreur). Build, 90/90 tests, `tsc` OK. Rollback : `git revert`.
 
 ## 2026-12-15 — T-10 : FAQPage vs contenu visible
 

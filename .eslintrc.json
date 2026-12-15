@@ -1,6 +1,6 @@
 {
   "extends": ["next/core-web-vitals", "next/typescript"],
-  "ignorePatterns": ["cms/", "public/", "page.tsx", "app/providers/page(2).tsx", "app/test/"],
+  "ignorePatterns": ["cms/", "public/", "app/test/"],
   "rules": {
     "@typescript-eslint/no-explicit-any": "warn",
     "@typescript-eslint/no-unused-vars": "warn",

@@ -93,7 +93,8 @@ Aucune modification fonctionnelle n'a été faite. Tout le contenu de ce documen
   - Même cas pour `app/providers/page(2).tsx` (ancienne maquette d'accueil) : le nom n'est pas `page.tsx`, Next.js ne le route pas ; `/providers` renvoie 404 en production ; aucun import.
   - Les deux sont **ignorés par ESLint** (`.eslintrc.json`) mais **inclus dans `tsc`** (`**/*.tsx`).
   - **Impact SEO : nul** (aucune URL servie, rien d'indexé). Coût : confusion pour les développeurs et une URL morte dans le dépôt.
-  - **[R]** Supprimer les deux fichiers et retirer leurs lignes d'`ignorePatterns` ; rollback par `git revert`. **[D]** non fait : à valider par Wharf.
+  - **[R]** Supprimer les deux fichiers et retirer leurs lignes d'`ignorePatterns` ; rollback par `git revert`.
+  - **Fait le 2026-12-15 après accord de Wharf [D]** : les deux fichiers sont supprimés et leurs entrées retirées d'`.eslintrc.json`. **Effet de bord [FV]** : le motif `page.tsx` ignorait *tous* les `page.tsx` du dépôt (syntaxe gitignore) ; les pages de `app/` sont désormais linté·es (+13 avertissements de dette existante, 0 erreur : 57 au total). Build, 90/90 tests et `tsc` OK ; `/providers` reste 404.
 
 ### A-08 — Vidéo d'accueil et valeur de repli obsolète — **P1 (performance)**
 - **Fait [FV]** : la vidéo hero d'accueil (`admin.bywharf.com/uploads/vidintro_….mp4`) pèse **6,96 Mo**, avec `Cache-Control: max-age=0` (pas de cache durable) et `preload="metadata"`.
