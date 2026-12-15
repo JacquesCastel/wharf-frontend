@@ -50,3 +50,24 @@ Remplacer ou compléter `relatedProjectIds` par de vraies relations Strapi, pour
 - **[D]** Création d'un type `offre-audiovisuelle` vs extension de `site-page`.
 - **[D]** Accès à une copie de la base Strapi pour tester les migrations.
 - **[D]** Liste des champs obligatoires d'une fiche réalisation (client mentionnable ou non, résultats documentés).
+
+
+## 6. Phase 3 — Modèles ajoutés (non déployés)
+
+**Statut** : schémas écrits dans `cms/src/` ; **aucun déploiement, aucune donnée de production touchée**. Ajouts uniquement, tous facultatifs.
+
+### 6.1 `offre-audiovisuelle` (S-01, S-04) — nouveau type
+`draftAndPublish: true` : toute offre est créée en **brouillon**. Champs : titre, slug, h1, seoTitle, seoDescription, introduction, problematiques (composant répétable), partiPris, formatsLivrables, methode (composant répétable), contraintesDelaisBudgets (**vide par défaut**), faq (composant répétable), ctaLibelle, ctaParcours, image, canonicalPath ; relations unidirectionnelles **projets**, **articles**, **offresLiees**. Composants : `offre.bloc-titre-texte`, `offre.question`.
+- Choix **[R]** (à valider **[D]**) : nouveau type plutôt qu'extension de `site-page`, dont le slug est une énumération fermée.
+- Relations unidirectionnelles pour ne **pas modifier** `projet` ni `insight-article` ; la vue « depuis le projet » se calcule côté frontend.
+- Droits : aucun droit public n'est donné. **[FV]** en instance de test, `GET /api/offres-audiovisuelles` renvoie 403 : les offres ne sont donc pas exposées tant qu'on n'ouvre pas la permission `find` du rôle Public, à ne faire qu'à la publication.
+
+### 6.2 Champs ajoutés à `projet` (S-02, S-03)
+`typeDeProduction` (réalisation client · production propre · démonstration · recherche et expérimentation), `clientPublic`, `secteur`, `enjeu`, `objectif`, `partiPris`, `directionArtistique`, `dispositifProduction`, `formatLivrables`, `resultatsDocumentes`. Colonnes **nullables** : les projets existants gardent `null` et le frontend actuel ignore ces champs.
+- **Confidentialité [R]** : l'API des projets est publique ; ne renseigner `clientPublic` et `resultatsDocumentes` que si le client a donné son accord écrit. Aucune valeur n'est préremplie.
+- Non fait : données vidéo (S-05), relations projet → offres (inverse), consommation de ces champs dans le rendu public (Phase 4).
+
+### 6.3 Test en environnement isolé [FV]
+Le dossier `cms/` du dépôt est une **couche** posée sur le projet Strapi du serveur (`/var/www/wharf-strapi`) : il lui manque `database`, `admin`, les composants `bloc.*` et `situation.situation`. Le test a donc été fait dans un projet **jetable** (hors dépôt, SQLite) : dépendances du `package-lock.json` (Strapi 5.56.0), composants manquants remplacés par des stubs, build de l'admin, démarrage.
+- Résultat : démarrage sans erreur ; tables `offres_audiovisuelles` (+ liens projets/articles/offres liées, composants) créées ; colonnes ajoutées à `projets`, toutes nullables ; `/api/offres-audiovisuelles` → 403 ; `/api/wharf-content` → 200.
+- **Limites [H]** : pas de données réelles ni de migration sur une copie de la base de production (non disponible **[D]**), composants `bloc.*` simulés. Ce test valide la validité des schémas, pas leur effet sur les données existantes.

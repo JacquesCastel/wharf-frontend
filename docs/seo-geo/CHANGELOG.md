@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15 — Phase 3 (architecture et offres, rien de publié ni déployé)
+
+Ajouté : `cms/src/api/offre-audiovisuelle/`, `cms/src/components/offre/` ; modifié : `cms/src/api/projet/content-types/projet/schema.json` (10 champs facultatifs, ajouts seuls). Documents : `13-audit-pages-commerciales.md`, `14-briefs-offres.md`, sections « Phase 3 » de `07` et `12`.
+- **E-01/E-02** : audit des trois pages commerciales ; constat principal : le pilier annonce six formats dont quatre sans page de destination.
+- **S-01..S-04** : nouveau type `offre-audiovisuelle` (brouillon par défaut) et champs de fiche réalisation, testés dans une instance Strapi 5.56.0 jetable (démarrage, tables, colonnes nullables, 403 public). Aucune donnée de production consultée.
+- **E-03..E-06** : briefs uniquement, aucun texte publiable, aucune référence, aucun tarif.
+- **Non fait** : saisie des offres, route frontend de rendu, relations inverses, E-07 (budgets), E-09 (enrichissement du portfolio, dépend des clients), mise à jour de la page pilier.
+- Rollback : `git revert` ; côté Strapi voir `12-deploiement-rollback.md`.
+
 ## 2026-12-15 — Phase 2 (fondations, lot sans décision préalable)
 
 Modifié : `package.json` (scripts `lint`, `test`), `.eslintrc.json` ; ajouté : `docs/seo-geo/tools/check-links.py`.

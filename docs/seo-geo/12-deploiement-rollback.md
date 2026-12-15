@@ -80,3 +80,14 @@ location /uploads/ {
 Alternative côté Strapi : `maxAge` sur le middleware `strapi::public` (nécessite un `config/middlewares.ts` complet, à tester dans un environnement isolé).
 
 **Vérification** : `curl -sI https://admin.bywharf.com/uploads/<fichier> | grep -i cache-control`. **Rollback** : retirer le bloc et recharger Nginx.
+
+
+## Phase 3 — Modèles Strapi `offre-audiovisuelle` et champs `projet`
+
+**Nature** : ajouts facultatifs ; rien n'est renommé ni supprimé. Strapi crée les tables et colonnes au démarrage suivant le déploiement du dossier `cms/`.
+
+**Avant** : sauvegarde de la base Strapi et du dossier `public/uploads`. Appliquer d'abord sur une **copie** de la base (accès à demander **[D]**), vérifier que `/api/projets`, `/api/wharf-content` et le sitemap répondent comme avant.
+
+**Après** : (1) pages publiques inchangées ; (2) `/api/offres-audiovisuelles` en 403 pour le public ; (3) dans l'admin, les projets existants sont intacts, champs vides ; (4) créer les offres en **brouillon uniquement**.
+
+**Rollback** : restaurer la sauvegarde de la base et redéployer la version précédente de `cms/`. Si des données ont déjà été saisies dans les nouveaux champs, les exporter avant. Supprimer seulement le type `offre-audiovisuelle` est possible tant qu'aucune offre n'est publiée ; les colonnes ajoutées à `projet` sont inoffensives si elles restent.

@@ -24,11 +24,11 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 
 | ID | Sujet | Prio | État | Dépendance |
 |---|---|---|---|---|
-| E-01 | Auditer `/agence-audiovisuelle-paris` (pilier) : contenu, vocabulaire, liens vers les offres | P0 | À faire | — |
-| E-02 | Auditer `/film-corporate-paris` et `/agence-video-ia-paris` | P0 | À faire | — |
-| E-03 | Offre « Interview vidéo de dirigeant » (brouillon) | P1 | Non créée | Validation Wharf |
-| E-04 | Offre « Film marque employeur » (brouillon) | P1 | Non créée | Validation Wharf |
-| E-05 | Offre « Motion design B2B » (brouillon) | P1 | Non créée | Validation Wharf |
+| E-01 | Auditer `/agence-audiovisuelle-paris` (pilier) : contenu, vocabulaire, liens vers les offres | P0 | **Fait** : `13-audit-pages-commerciales.md` | — |
+| E-02 | Auditer `/film-corporate-paris` et `/agence-video-ia-paris` | P0 | **Fait** : `13-audit-pages-commerciales.md` | — |
+| E-03 | Offre « Interview vidéo de dirigeant » (brouillon) | P1 | **Brief rédigé** (`14-briefs-offres.md`) ; non saisie | Validation Wharf |
+| E-04 | Offre « Film marque employeur » (brouillon) | P1 | **Brief rédigé** ; non saisie | Validation Wharf |
+| E-05 | Offre « Motion design B2B » (brouillon) | P1 | **Brief rédigé** ; non saisie | Validation Wharf |
 | E-06 | Offre « Production vidéo industrielle » | P1 cond. | Non créée | Réalisation réelle |
 | E-07 | Page « Budgets et modalités » | P1 | Non créée | **[D]** politique tarifaire |
 | E-08 | Audit des 30 articles (Conserver/Enrichir/Actualiser/Fusionner/Repositionner) | P1 | **À faire** (US-SEO-010) | — |
@@ -40,10 +40,10 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 
 | ID | Sujet | Prio | État |
 |---|---|---|---|
-| S-01 | Modèle « page offre » réutilisable (US-SEO-007) | P1 | Non existant : les pages commerciales sont **codées** (`corporate-film.ts`, `video-ia.ts`) |
-| S-02 | Type de réalisation (client / propre / démonstration / recherche) | P0 | Absent du modèle `projet` |
-| S-03 | Champs fiche réalisation (secteur, enjeu, parti pris, dispositif, résultats…) | P0 | Partiel via `contenu` (dynamic zone) |
-| S-04 | Relations projet ↔ offres ↔ problématiques ↔ articles | P1 | Existe partiellement : `relatedProjectIds` (article → projets) |
+| S-01 | Modèle « page offre » réutilisable (US-SEO-007) | P1 | **Schéma écrit et testé en instance jetable (Phase 3)**, non déployé ; rendu frontend à faire (Phase 4) |
+| S-02 | Type de réalisation (client / propre / démonstration / recherche) | P0 | **Champ `typeDeProduction` ajouté (Phase 3)**, non déployé, non encore consommé par le frontend |
+| S-03 | Champs fiche réalisation (secteur, enjeu, parti pris, dispositif, résultats…) | P0 | **Champs ajoutés (Phase 3)**, non déployés ; saisie après accord client |
+| S-04 | Relations projet ↔ offres ↔ problématiques ↔ articles | P1 | Relations offre → projets/articles/offres liées **ajoutées** (unidirectionnelles) ; `relatedProjectIds` conservé |
 | S-05 | Données vidéo (durée, date, transcription, sous-titres) | P1 | À définir |
 
 Voir `07-modeles-strapi.md`.
