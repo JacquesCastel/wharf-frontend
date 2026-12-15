@@ -86,6 +86,9 @@ test('project URLs resolve by slug, and legacy documentId URLs redirect permanen
     assert.ok(html.includes(`https://bywharf.com/work/${project.slug}`));
     assert.ok(!html.includes(`/work/${docId}`));
     assert.ok(urls[0].includes('/api/projets?'), 'slug is looked up through the collection filter first');
+    const slugQuery = new URL(urls[0]).searchParams;
+    assert.deepEqual(slugQuery.getAll('status'), ['published'], 'exactly one status=published, never drafts');
+    assert.equal(slugQuery.get('filters[slug][$eq]'), project.slug);
     await assert.rejects(module.default({ params: Promise.resolve({ id: docId }) }), new Error(`REDIRECT /work/${project.slug}`));
     await assert.rejects(module.default({ params: Promise.resolve({ id: 'inconnu' }) }), /not found/);
   } finally { global.fetch = originalFetch; }

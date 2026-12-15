@@ -42,7 +42,7 @@ async function fetchProject(url: string): Promise<{ status: number; project: Pro
 // The URL segment may be the public slug (canonical) or a legacy documentId (redirected to the slug).
 const getProjet = cache(async (id: string) => {
   const byDocumentId = () => fetchProject(`${STRAPI_URL}/api/projets/${encodeURIComponent(id)}?${projectPopulate()}`);
-  const bySlug = () => fetchProject(`${STRAPI_URL}/api/projets?${projectPopulate()}&filters%5Bslug%5D%5B%24eq%5D=${encodeURIComponent(id)}&status=published`);
+  const bySlug = () => fetchProject(`${STRAPI_URL}/api/projets?${projectPopulate()}&filters%5Bslug%5D%5B%24eq%5D=${encodeURIComponent(id)}`);
   const order = DOCUMENT_ID.test(id) ? [byDocumentId, bySlug] : [bySlug, byDocumentId];
   let project: ProjectData | null = null;
   for (const lookup of order) {
