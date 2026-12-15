@@ -46,8 +46,8 @@ test('legacy IA service links migrate without changing portfolio filters, extern
 test('IA landing page renders one genuine demo image, an HTML diagram, and no fabricated comparison', async () => {
   const page = load('app/agence-video-ia-paris/page.tsx', {
     'next/image': props => require('react').createElement('img', props),
-    'app/lib/cms-content.ts': { getPageCopy: async () => copy },
-    'app/lib/projects.ts': { getPublishedProjects: async () => [{ documentId: video.videoIaProjectId }] },
+    'app/lib/cms-content.ts': { getPageCopy: async () => copy, getInsights: async () => ({ articles: [{ slug: 'ia-communication-b2b-montrer-le-reel', theme: 'communication-corporate', format: 'guide', title: 'Article IA test', tag: 'IA' }] }) },
+    'app/lib/projects.ts': { projectPath: p => `/work/${p.slug || p.documentId}`, getPublishedProjects: async () => [{ documentId: video.videoIaProjectId }] },
     'app/components/ScrollMotion.tsx': () => null,
   });
   const meta = await page.generateMetadata();
@@ -61,6 +61,8 @@ test('IA landing page renders one genuine demo image, an HTML diagram, and no fa
   assert.ok(html.includes('Univers ou situations imaginés.'));
   assert.ok(html.includes('href="/contact?parcours=creation-ia#votre-projet"'));
   assert.ok(html.includes('href="/film-corporate-paris"'));
+  assert.ok(html.includes('href="/agence-audiovisuelle-paris"'), 'IA offer links back to the pillar');
+  assert.ok(html.includes('Article IA test'), 'contextual reading is rendered');
   assert.doesNotMatch(html, /Avant\/après|avant-après|Plan retenu|À COMPLÉTER/);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size);
@@ -69,7 +71,7 @@ test('IA landing page renders one genuine demo image, an HTML diagram, and no fa
 test('WORK keeps its IA anchor and exactly the approved concise copy, with both destinations', async () => {
   const Offers = load('app/components/Offers.tsx', {
     'app/lib/cms-content.ts': { getPageCopy: async () => copy, getInsights: async () => ({ articles: [] }), getLiveOffers: async () => [{ id: 'creation-ia', title: 'Création d’images et de films par l’IA' }] },
-    'app/lib/projects.ts': { getPublishedProjects: async () => [] },
+    'app/lib/projects.ts': { projectPath: p => `/work/${p.slug || p.documentId}`, getPublishedProjects: async () => [] },
     'app/components/FogBackdrop.tsx': () => null,
   }).default;
   const html = renderToStaticMarkup(await Offers({}));

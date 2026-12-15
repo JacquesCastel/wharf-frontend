@@ -85,3 +85,11 @@ test('shared metadata keeps production canonicals and actual image dimensions', 
   assert.equal(metadata.openGraph.images[0].height, 1494);
   assert.equal(data.defaultMetadata.twitter.images[0], 'https://bywharf.com/og');
 });
+
+test('organization declares Paris as locality and service area without publishing a street address', () => {
+  const org = load('app/lib/structured-data.ts').organizationSchema();
+  assert.equal(JSON.stringify(org.address), JSON.stringify({ '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' }));
+  assert.equal(org.areaServed.map(area => area.name).join(','), 'Paris,France');
+  assert.equal(org.address.streetAddress, undefined);
+  assert.equal(org['@type'], 'Organization');
+});

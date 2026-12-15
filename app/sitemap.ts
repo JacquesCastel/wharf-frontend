@@ -1,7 +1,7 @@
 import { getInsights, getPublishedContent } from './lib/cms-content';
 import { MetadataRoute } from 'next';
 import { articlePath, formatPath } from './lib/insights';
-import { getPublishedProjects } from './lib/projects';
+import { getPublishedProjects, projectPath } from './lib/projects';
 import { latestContentDate, pageUpdatedAt } from './lib/content-dates';
 
 export const dynamic = 'force-dynamic';
@@ -39,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const projectPages: MetadataRoute.Sitemap = projects.map(project => ({
-    url: `${SITE_URL}/work/${project.documentId}`,
+    url: `${SITE_URL}${projectPath(project)}`,
     lastModified: latestContentDate(project.updatedAt),
     changeFrequency: 'monthly',
     priority: 0.7,

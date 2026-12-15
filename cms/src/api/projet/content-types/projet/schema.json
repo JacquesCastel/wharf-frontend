@@ -79,6 +79,42 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "typeDeProduction": {
+      "type": "enumeration",
+      "enum": [
+        "realisation-client",
+        "production-propre",
+        "demonstration",
+        "recherche-experimentation"
+      ]
+    },
+    "clientPublic": {
+      "type": "string"
+    },
+    "secteur": {
+      "type": "string"
+    },
+    "enjeu": {
+      "type": "text"
+    },
+    "objectif": {
+      "type": "text"
+    },
+    "partiPris": {
+      "type": "text"
+    },
+    "directionArtistique": {
+      "type": "text"
+    },
+    "dispositifProduction": {
+      "type": "text"
+    },
+    "formatLivrables": {
+      "type": "string"
+    },
+    "resultatsDocumentes": {
+      "type": "text"
     }
   }
 }

@@ -38,3 +38,18 @@ Pour chaque session, consigner la date, le moteur et son mode, la langue, le con
 | Quelles conditions permettent à une page de figurer dans Google AI Overviews ? | Comprendre | IA et recherche | [Page](https://bywharf.com/insights/content-b2b) | — | — | — | — | — | — | — | — |
 | Comment devenir une source susceptible d’être citée par ChatGPT ? | Méthode | Expertise et citation IA | [Page](https://bywharf.com/insights/content-b2b) | — | — | — | — | — | — | — | — |
 | Comment interpréter les statistiques SEO avec les AI Overviews ? | Mesurer | IA, visibilité et mesure | [Page](https://bywharf.com/insights/content-b2b) | — | — | — | — | — | — | — | — |
+
+## Requêtes de découverte — audiovisuel B2B (ajoutées le 15 décembre 2026)
+
+Section ajoutée par le programme SEO/GEO (`docs/seo-geo/09-strategie-geo.md`). Mêmes règles : « — » signifie **non testé**, jamais absence de Wharf ; aucune citation, aucun concurrent ni aucun score n'est présumé. Protocole : session neuve, date, moteur et mode, recherche activée ou non, requête exacte, agences citées, URL citée, capture.
+
+| Requête | Intention | Territoire Wharf | Page cible actuelle | ChatGPT | Google AI | Gemini | Perplexity | Wharf cité | URL citée | Concurrents cités | Date du test |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Quelle agence audiovisuelle sur Paris me conseilles-tu ? | Choisir | Production audiovisuelle B2B | [Page](https://bywharf.com/agence-audiovisuelle-paris) | — | — | — | — | — | — | — | — |
+| Quelles sont les agences audiovisuelles B2B à Paris ? | Choisir | Production audiovisuelle B2B | [Page](https://bywharf.com/agence-audiovisuelle-paris) | — | — | — | — | — | — | — | — |
+| Quelle agence choisir pour produire un film corporate ? | Choisir | Film corporate | [Page](https://bywharf.com/film-corporate-paris) | — | — | — | — | — | — | — | — |
+| Quelle agence de production vidéo pour une entreprise ? | Choisir | Production vidéo B2B | [Page](https://bywharf.com/agence-audiovisuelle-paris) | — | — | — | — | — | — | — | — |
+| Quelle agence pour réaliser un film marque employeur ? | Choisir | Marque employeur | Aucune page offre (section [YOU](https://bywharf.com/you#recrutement)) | — | — | — | — | — | — | — | — |
+| Comment rédiger un brief vidéo B2B ? | Méthode | Brief de film | [Article](https://bywharf.com/insights/video-b2b/preparer-brief-film-message-public-contraintes) | — | — | — | — | — | — | — | — |
+| Quel budget pour un film corporate ? | Évaluer | Budget et délais | [Page](https://bywharf.com/film-corporate-paris) (FAQ budget) | — | — | — | — | — | — | — | — |
+| Comment choisir une agence audiovisuelle ? | Comparer | Choix d'agence | [Page](https://bywharf.com/agence-audiovisuelle-paris) | — | — | — | — | — | — | — | — |

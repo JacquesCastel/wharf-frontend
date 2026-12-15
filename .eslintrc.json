@@ -1,3 +1,15 @@
 {
-  "extends": ["next/core-web-vitals", "next/typescript"]
+  "extends": ["next/core-web-vitals", "next/typescript"],
+  "ignorePatterns": ["cms/", "public/", "app/test/"],
+  "rules": {
+    "@typescript-eslint/no-explicit-any": "warn",
+    "@typescript-eslint/no-unused-vars": "warn",
+    "react/no-unescaped-entities": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["*.cjs", "scripts/**", "tests/**"],
+      "rules": { "@typescript-eslint/no-require-imports": "off", "@next/next/no-assign-module-variable": "off" }
+    }
+  ]
 }

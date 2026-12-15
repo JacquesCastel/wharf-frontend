@@ -1,0 +1,31 @@
+theme,slug,longueur_titre,longueur_description,liens_entrants,liens_sortants_internes,offre_a_relier,signaux_automatiques,action_editoriale
+content-b2b,preuves-b2b-cas-clients-confidentiels,51,155,53,27,aucune offre directe (contenu éditorial),,À décider après lecture et données Search Console
+video-b2b,motion-design-b2b-preparer-storyboard,42,138,53,26,"motion-design-b2b (E-05, brouillon)",,À décider après lecture et données Search Console
+video-b2b,motion-design-b2b-quand-animation-utile,54,145,53,27,"motion-design-b2b (E-05, brouillon)",,À décider après lecture et données Search Console
+marque-employeur,livret-accueil-construire-trame-nouveaux-salaries,45,146,7,27,"film-marque-employeur (E-04, brouillon) + /you#recrutement",,À décider après lecture et données Search Console
+marque-employeur,onboarding-contenus-integration-nouveaux-salaries,54,152,6,28,"film-marque-employeur (E-04, brouillon) + /you#recrutement",,À décider après lecture et données Search Console
+communication-corporate,magazine-entreprise-preparer-chemin-de-fer,49,146,11,29,"/you (transformation, visibilité) ; offre à définir",,À décider après lecture et données Search Console
+communication-corporate,recit-entreprise-adapter-publics-garder-coherence,60,157,10,28,"/you (transformation, visibilité) ; offre à définir",description>155,À décider après lecture et données Search Console
+video-b2b,preparer-demonstration-video-b2b-plan-tournage,56,149,11,27,/film-corporate-paris et /agence-audiovisuelle-paris,,À décider après lecture et données Search Console
+communication-corporate,magazine-entreprise-conditions-utilite-lecteur,59,148,8,29,"/you (transformation, visibilité) ; offre à définir",,À décider après lecture et données Search Console
+video-b2b,video-b2b-chaine-youtube-site-visibilite,56,143,7,25,/film-corporate-paris et /agence-audiovisuelle-paris,,À décider après lecture et données Search Console
+content-b2b,mesurer-contenu-b2b-fiche-suivi-utilite,52,149,8,26,aucune offre directe (contenu éditorial),,À décider après lecture et données Search Console
+communication-corporate,rapport-activite-recit-choix-faits,56,148,6,28,"/you (transformation, visibilité) ; offre à définir",,À décider après lecture et données Search Console
+content-b2b,redaction-ia-b2b-grille-relecture-publication,53,153,9,26,aucune offre directe (contenu éditorial),,À décider après lecture et données Search Console
+content-b2b,demonstration-b2b-ce-que-prouve-un-test,51,150,12,28,/agence-video-ia-paris,,À décider après lecture et données Search Console
+content-b2b,newsletter-b2b-promesse-rubriques-numero-pilote,58,138,7,27,aucune offre directe (contenu éditorial),,À décider après lecture et données Search Console
+communication-corporate,tribune-dirigeant-conviction-prise-parole,56,131,6,28,"interview-video-dirigeant (E-03, brouillon) + /you#dirigeants",,À décider après lecture et données Search Console
+video-b2b,preparer-brief-film-message-public-contraintes,49,134,11,25,/film-corporate-paris et /agence-audiovisuelle-paris,,À décider après lecture et données Search Console
+video-b2b,fiction-corporate-faire-comprendre-enjeu,58,138,4,25,/film-corporate-paris et /agence-audiovisuelle-paris,peu de liens entrants (<=5),À décider après lecture et données Search Console
+marque-employeur,preparer-portrait-metier-situations-travail,51,135,8,27,"film-marque-employeur (E-04, brouillon) + /you#recrutement",,À décider après lecture et données Search Console
+marque-employeur,marque-employeur-montrer-au-dela-valeurs,57,147,7,27,"film-marque-employeur (E-04, brouillon) + /you#recrutement",,À décider après lecture et données Search Console
+communication-corporate,preparer-faq-transformation-questions-equipes,56,134,6,27,"/you (transformation, visibilité) ; offre à définir",,À décider après lecture et données Search Console
+communication-corporate,communication-interne-ce-qui-change-ce-qui-reste-a-decider,73,157,5,27,"/you (transformation, visibilité) ; offre à définir",titre>60 ; description>155 ; peu de liens entrants (<=5),À décider après lecture et données Search Console
+content-b2b,construire-sommaire-livre-blanc-question-client,46,152,4,26,aucune offre directe (contenu éditorial),peu de liens entrants (<=5),À décider après lecture et données Search Console
+content-b2b,livre-blanc-b2b-valeur-au-dela-brochure,47,157,3,26,aucune offre directe (contenu éditorial),description>155 ; peu de liens entrants (<=5),À décider après lecture et données Search Console
+video-b2b,preparer-interview-dirigeant-video,52,148,5,25,"interview-video-dirigeant (E-03, brouillon) + /you#dirigeants",peu de liens entrants (<=5),À décider après lecture et données Search Console
+content-b2b,strategie-editoriale-b2b-questions-acheteurs,54,152,8,26,aucune offre directe (contenu éditorial),,À décider après lecture et données Search Console
+communication-corporate,ia-communication-b2b-montrer-le-reel,50,126,4,28,/agence-video-ia-paris,description<130 ; peu de liens entrants (<=5),À décider après lecture et données Search Console
+content-b2b,cas-client-preuve-expertise,50,130,7,26,aucune offre directe (contenu éditorial),,À décider après lecture et données Search Console
+video-b2b,tournage-videos-articles-linkedin,51,134,7,25,/film-corporate-paris et /agence-audiovisuelle-paris,,À décider après lecture et données Search Console
+content-b2b,ai-overviews-impact-statistiques-seo,60,147,5,26,aucune offre directe (contenu éditorial),peu de liens entrants (<=5),À décider après lecture et données Search Console

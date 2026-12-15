@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_offre_bloc_titre_texte",
+  "info": { "displayName": "Offre — Bloc titre et texte" },
+  "options": {},
+  "attributes": {
+    "titre": { "type": "string", "required": true },
+    "texte": { "type": "text" }
+  }
+}

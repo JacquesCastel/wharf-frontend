@@ -4,6 +4,7 @@ import ScrollMotion from '../components/ScrollMotion';
 import EditorialMark from '../components/EditorialMark';
 import JsonLd, { BreadcrumbJsonLd, WebPageJsonLd } from '../components/JsonLd';
 import ProjectProof from '../components/ProjectProof';
+import ContextLinks from '../components/ContextLinks';
 import { getPageCopy } from '../lib/cms-content';
 import { getPublishedProjects } from '../lib/projects';
 import { generateMetadataFromStrapi } from '../lib/metadata';
@@ -88,6 +89,7 @@ export default async function CorporateFilmPage() {
       })}</div>
     </div></section>
 
+    <section className="editorial-section" aria-label="Pour aller plus loin"><div className="work-container"><ContextLinks links={[{ href: '/agence-audiovisuelle-paris', label: 'Toute la production audiovisuelle de Wharf' }, { href: '/agence-video-ia-paris', label: 'Création d’images et de films par l’IA' }]} label="Voir aussi" /></div></section>
     <section className="work-closing"><div className="work-container"><h2>{t('closing-title')}</h2><Paragraphs text={t('closing-text')} /><div className="corporate-actions"><Link href={contactHref('/work#video')} className="work-cta-button">{t('closing-cta')} <span aria-hidden="true">→</span></Link><a href="mailto:contact@bywharf.com" className="card-split-link">contact@bywharf.com</a></div></div></section>
   </main>;
 }

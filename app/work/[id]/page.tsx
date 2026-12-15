@@ -14,11 +14,11 @@ import { blocksToHtml } from '../../lib/strapi';
 import { SITE_URL } from '../../lib/site';
 import type { VideoEvidence } from '../../lib/structured-data';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ProjectJsonLd, WebPageJsonLd, BreadcrumbJsonLd } from '../../components/JsonLd';
-import { getPublishedProjects, projectMediaUrl } from '../../lib/projects';
+import { getPublishedProjects, projectMediaUrl, projectPath } from '../../lib/projects';
 import { getProjectSeo } from '../../lib/project-seo';
 import { getProjectEditorial } from '../../lib/project-editorial';
 import { AI_PROJECT_ID, contactHref, contextReadings, projectRoutes } from '../../lib/content-paths';
@@ -30,11 +30,25 @@ type ProjectBlock = { __component: string; titre?: string; contenu?: unknown; im
 type ProjectData = { documentId: string; titre: string; type?: string; categories?: PortfolioCategory[]; description_courte?: string; seo_title?: string; seo_description?: string; seo_image?: ProjectMedia; hero_type?: string; hero_image?: ProjectMedia; vignette?: ProjectMedia; hero_media?: ProjectMedia; hero_titre_position?: string; publishedAt?: string; updatedAt?: string; client?: unknown; contenu?: ProjectBlock[] };
 
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://admin.bywharf.com';
-const getProjet = cache(async (id: string) => {
-  const response = await fetch(`${STRAPI_URL}/api/projets/${encodeURIComponent(id)}?${projectPopulate()}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
-  if (response.status === 404) return null;
+// Strapi documentIds are 24 lowercase alphanumeric characters; anything else is looked up as a slug.
+const DOCUMENT_ID = /^[a-z0-9]{24}$/;
+async function fetchProject(url: string): Promise<{ status: number; project: ProjectData | null }> {
+  const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+  if (response.status === 404) return { status: 404, project: null };
   if (!response.ok) throw new Error(`Project CMS HTTP ${response.status}`);
-  const project = (await response.json()).data as ProjectData | null;
+  const data = (await response.json()).data;
+  return { status: 200, project: (Array.isArray(data) ? data[0] : data) ?? null };
+}
+// The URL segment may be the public slug (canonical) or a legacy documentId (redirected to the slug).
+const getProjet = cache(async (id: string) => {
+  const byDocumentId = () => fetchProject(`${STRAPI_URL}/api/projets/${encodeURIComponent(id)}?${projectPopulate()}`);
+  const bySlug = () => fetchProject(`${STRAPI_URL}/api/projets?${projectPopulate()}&filters%5Bslug%5D%5B%24eq%5D=${encodeURIComponent(id)}`);
+  const order = DOCUMENT_ID.test(id) ? [byDocumentId, bySlug] : [bySlug, byDocumentId];
+  let project: ProjectData | null = null;
+  for (const lookup of order) {
+    project = (await lookup()).project;
+    if (project) break;
+  }
   if (project && (typeof project.documentId !== 'string' || typeof project.titre !== 'string')) throw new Error('Invalid project identity');
   return project;
 });
@@ -50,7 +64,7 @@ export async function generateMetadata({
 
   if (!projet) notFound();
   const seo = getProjectSeo(projet);
-  return generateMetadataFromStrapi(seo.title, seo.description, seo.image, `/work/${id}`);
+  return generateMetadataFromStrapi(seo.title, seo.description, seo.image, projectPath(projet));
 }
 
 export default async function ProjetDetailPage({
@@ -64,6 +78,9 @@ export default async function ProjetDetailPage({
   if (!projet) {
     notFound();
   }
+  // Canonical URL: /work/<slug>. Legacy /work/<documentId> links are redirected permanently.
+  const canonicalPath = projectPath(projet);
+  if (canonicalPath !== `/work/${encodeURIComponent(id)}`) permanentRedirect(canonicalPath);
 
   const editorial = getProjectEditorial(projet);
   const seo = getProjectSeo(projet);
@@ -71,7 +88,7 @@ export default async function ProjetDetailPage({
   const projectType = editorial?.format ?? projet.type;
   const categories = projectCategories(projet.categories);
   const allProjets = await getPublishedProjects() ?? [];
-  const currentIndex = allProjets.findIndex((p) => p.documentId === id);
+  const currentIndex = allProjets.findIndex((p) => p.documentId === projet.documentId);
   const prevProjet = currentIndex > 0 ? allProjets[currentIndex - 1] : null;
   const nextProjet = currentIndex < allProjets.length - 1 ? allProjets[currentIndex + 1] : null;
 
@@ -105,20 +122,20 @@ export default async function ProjetDetailPage({
   const expertiseIds = categories.flatMap(category => ({ strategie: ['strategy'], 'contenus-editoriaux': ['content'], 'films-videos': ['video'], 'creation-ia': ['creation-ia'] }[category.slug] ?? []));
   const isAI = categories.some(category => category.slug === 'creation-ia');
   const isVideo = categories.some(category => category.slug === 'films-videos') || projet.hero_type === 'video' || /vidéo|video|film|fiction/i.test(projectType || '');
-  const projectContext = isAI || id === AI_PROJECT_ID ? '/work#creation-ia' : isVideo ? '/work#video' : expertiseIds[0] ? `/work#${expertiseIds[0]}` : '';
+  const projectContext = isAI || projet.documentId === AI_PROJECT_ID ? '/work#creation-ia' : isVideo ? '/work#video' : expertiseIds[0] ? `/work#${expertiseIds[0]}` : '';
   const readings = projectContext ? contextReadings((await getInsights()).articles, projectContext) : [];
   const routes = projectRoutes(expertiseIds.length ? expertiseIds : isVideo ? ['video'] : [], isVideo);
 
 
   return (
     <main id="main-content" className="wharf-project wharf-motion"><ScrollMotion />
-      <WebPageJsonLd path={`/work/${id}`} title={seo.title} description={seo.description} about={{ '@id': `${SITE_URL}/work/${id}#project` }} dateModified={editorial?.updatedAt ?? projet.updatedAt} />
-      <BreadcrumbJsonLd items={[{ name: 'WORK', path: '/work' }, { name: projet.titre, path: `/work/${id}` }]} />
+      <WebPageJsonLd path={canonicalPath} title={seo.title} description={seo.description} about={{ '@id': `${SITE_URL}${canonicalPath}#project` }} dateModified={editorial?.updatedAt ?? projet.updatedAt} />
+      <BreadcrumbJsonLd items={[{ name: 'WORK', path: '/work' }, { name: projet.titre, path: canonicalPath }]} />
       <ProjectJsonLd
         titre={projet.titre || 'Projet'}
         description={summary}
         image={ogImage}
-        url={`${SITE_URL}/work/${id}`}
+        url={`${SITE_URL}${canonicalPath}`}
         datePublished={projet.publishedAt}
         dateModified={editorial?.updatedAt ?? projet.updatedAt}
         client={client}
@@ -175,10 +192,10 @@ export default async function ProjetDetailPage({
           {categories.length > 0 && <nav className="project-categories" aria-label="Catégories de cette réalisation">{categories.map(category => <Link key={category.slug} href={`/work?categorie=${encodeURIComponent(category.slug)}#realisations`}>{category.nom}</Link>)}</nav>}
           {client && <p>Client : {client}</p>}
           {summary && projet.hero_titre_position !== 'dessous' && <p className="project-summary">{summary}</p>}
-          {id === AI_PROJECT_ID && <aside className="project-demonstration-note"><p className="editorial-eyebrow">Démonstration · Test d’avant-vente</p><p>Un test réalisé pour présenter la compétence de création image et vidéo IA de Wharf, du scénario à la finition.</p></aside>}
+          {projet.documentId === AI_PROJECT_ID && <aside className="project-demonstration-note"><p className="editorial-eyebrow">Démonstration · Test d’avant-vente</p><p>Un test réalisé pour présenter la compétence de création image et vidéo IA de Wharf, du scénario à la finition.</p></aside>}
           {heroFilm && <section id="film-du-projet" className="bloc-video project-main-film" aria-labelledby="project-film-title">
             <h2 id="project-film-title">Voir le film</h2>
-            <TrackedFilm native src={projectMediaUrl(heroFilm.url)} mime={heroFilm.mime} poster={ogImage} title={`Film du projet ${projet.titre}`} film={`${id}-film`} />
+            <TrackedFilm native src={projectMediaUrl(heroFilm.url)} mime={heroFilm.mime} poster={ogImage} title={`Film du projet ${projet.titre}`} film={`${projet.documentId}-film`} />
           </section>}
           {editorial ? (
             <>
@@ -192,7 +209,7 @@ export default async function ProjetDetailPage({
               </div>)}
               {!heroFilm && <div className="bloc-video">
                 <h2>Voir le film</h2>
-                <div className="video-embed"><TrackedFilm src={editorial.videoUrl} title="Au café du commerce — film d’autopromotion Wharf" film={`${id}-film`} /></div>
+                <div className="video-embed"><TrackedFilm src={editorial.videoUrl} title="Au café du commerce — film d’autopromotion Wharf" film={`${projet.documentId}-film`} /></div>
                 <p><a href={editorial.videoLink}>Voir « Au café du commerce » sur YouTube →</a></p>
               </div>}
             </>
@@ -243,15 +260,15 @@ export default async function ProjetDetailPage({
                 const link = safeVideoLink(bloc.video_url);
                 return <div key={index} className="bloc-video">
                   {bloc.titre && <h2>{bloc.titre}</h2>}
-                  {media?.url && mediaKind(media) === 'video' ? <TrackedFilm native src={projectMediaUrl(media.url)} mime={media.mime} title={bloc.titre || `Film du projet ${projet.titre}`} film={`${id}-${index}`} />
-                    : embed ? <div className="video-embed"><TrackedFilm src={embed} title={bloc.titre || `Vidéo du projet ${projet.titre}`} film={`${id}-${index}`} /></div>
+                  {media?.url && mediaKind(media) === 'video' ? <TrackedFilm native src={projectMediaUrl(media.url)} mime={media.mime} title={bloc.titre || `Film du projet ${projet.titre}`} film={`${projet.documentId}-${index}`} />
+                    : embed ? <div className="video-embed"><TrackedFilm src={embed} title={bloc.titre || `Vidéo du projet ${projet.titre}`} film={`${projet.documentId}-${index}`} /></div>
                     : link ? <a className="card-split-link" href={link}>Voir le film ↗</a> : null}
                 </div>;
               }
               case 'bloc.galerie-bloc':
-                return <ProjectMediaSeries key={index} items={bloc.images?.map(media => ({ media }))} columns={bloc.colonnes} projectId={id} blockIndex={index} />;
+                return <ProjectMediaSeries key={index} items={bloc.images?.map(media => ({ media }))} columns={bloc.colonnes} projectId={projet.documentId} blockIndex={index} />;
               case 'bloc.serie-media':
-                return <ProjectMediaSeries key={index} title={bloc.titre} items={bloc.elements} columns={bloc.colonnes} projectId={id} blockIndex={index} />;
+                return <ProjectMediaSeries key={index} title={bloc.titre} items={bloc.elements} columns={bloc.colonnes} projectId={projet.documentId} blockIndex={index} />;
 
               case 'bloc.citation-bloc':
                 return (
@@ -289,7 +306,7 @@ export default async function ProjetDetailPage({
           <div className="projet-nav-grid">
             {prevProjet ? (
               <Link
-                href={`/work/${prevProjet.documentId}`}
+                href={projectPath(prevProjet)}
                 className="projet-nav-link projet-nav-prev"
               >
                 {prevProjet.vignette?.url && <span className="projet-nav-image">
@@ -306,7 +323,7 @@ export default async function ProjetDetailPage({
 
             {nextProjet ? (
               <Link
-                href={`/work/${nextProjet.documentId}`}
+                href={projectPath(nextProjet)}
                 className="projet-nav-link projet-nav-next"
               >
                 {nextProjet.vignette?.url && <span className="projet-nav-image">

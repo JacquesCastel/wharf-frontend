@@ -43,3 +43,17 @@ test('private route noindex headers remain effective alongside HSTS', async () =
     assert.equal((await responseHeaders(host, '/insights')).get('x-robots-tag'), null);
   }
 });
+
+test('www host redirects permanently to the apex domain, other hosts are untouched', async () => {
+  const { default: config } = await import('../next.config.mjs');
+  const [rule] = await config.redirects();
+  assert.equal(rule.permanent, true);
+  assert.equal(rule.destination, 'https://bywharf.com/:path*');
+  const applies = (host, pathname) => Boolean(getPathMatch(rule.source)(pathname)) && Boolean(matchHas({ headers: { host } }, {}, rule.has, rule.missing));
+  for (const host of ['www.bywharf.com', 'WWW.BYWHARF.COM', 'www.bywharf.com:443']) {
+    for (const pathname of ['/', '/insights/x', '/work/abc', '/sitemap.xml']) assert.ok(applies(host, pathname), `${host}${pathname}`);
+  }
+  for (const host of ['bywharf.com', 'admin.bywharf.com', 'localhost:3132', 'www.bywharf.com.example.org', 'wwwXbywharf.com']) {
+    assert.ok(!applies(host, '/'), host);
+  }
+});
