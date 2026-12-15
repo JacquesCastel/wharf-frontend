@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — T-12 : fichiers `page.tsx` orphelins
+
+Modifié : `01-audit-technique.md` (A-07), `06-backlog-user-stories.md`. Aucun code modifié, aucun fichier supprimé.
+- `page.tsx` (racine) et `app/providers/page(2).tsx` : anciennes maquettes d'accueil, sans import ni route (`/providers` → 404), impact SEO nul. Suppression recommandée, en attente de validation.
+
 ## 2026-12-15 — T-10 : FAQPage vs contenu visible
 
 Modifié : `01-audit-technique.md` (A-09), `06-backlog-user-stories.md`. Aucun code modifié.

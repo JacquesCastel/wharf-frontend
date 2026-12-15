@@ -18,7 +18,7 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 | T-09 | Crawl des liens internes cassés | P1 | **Fait en Phase 2** : 106 cibles internes testées sur 54 pages, 0 cassée (`tools/check-links.py`) | — |
 | T-10 | Vérification FAQPage vs contenu visible (A-09) | P2 | **Fait** : 10 questions / 10 réponses visibles, aucune divergence (voir `01-audit-technique.md` A-09) ; aucune modification de code | — |
 | T-11 | Métadonnées mineures (A-10) | P2 | Constat vérifié | Validation éditoriale |
-| T-12 | Fichier `page.tsx` racine (A-07) | P2 | Hypothèse | Vérifier les imports |
+| T-12 | Fichier `page.tsx` racine (A-07) | P2 | **Vérifié** : fichiers orphelins (aucun import, aucune route, SEO nul) ; suppression recommandée, **non faite** | **[D]** validation de suppression |
 
 ## 2. Backlog éditorial
 

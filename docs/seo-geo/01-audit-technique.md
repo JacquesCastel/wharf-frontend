@@ -88,6 +88,12 @@ Aucune modification fonctionnelle n'a été faite. Tout le contenu de ce documen
 ### A-07 — Fichier `page.tsx` isolé à la racine du dépôt — **P2**
 - **Fait [FV]** : `page.tsx` (≈4 Ko, octobre 2025) est versionné à la racine, hors de `app/`.
 - **Hypothèse [H]** : reliquat de l'ancienne version. Ne pas supprimer sans vérifier qu'aucun import ne le référence.
+- **Vérifié le 2026-12-15 (T-12) [FV]** :
+  - `page.tsx` (racine) est une ancienne page d'accueil (hero vidéo, H1 « Combler l'écart… », URL `wp-content/.../vidintro.mp4` qui renvoie 404). Présent depuis le premier commit ; **aucun import** ne le référence (recherche dans `app/`, `tests/`, `scripts/`, configs). Hors de `app/`, donc **jamais routé** : il n'apparaît pas dans la liste des routes du build.
+  - Même cas pour `app/providers/page(2).tsx` (ancienne maquette d'accueil) : le nom n'est pas `page.tsx`, Next.js ne le route pas ; `/providers` renvoie 404 en production ; aucun import.
+  - Les deux sont **ignorés par ESLint** (`.eslintrc.json`) mais **inclus dans `tsc`** (`**/*.tsx`).
+  - **Impact SEO : nul** (aucune URL servie, rien d'indexé). Coût : confusion pour les développeurs et une URL morte dans le dépôt.
+  - **[R]** Supprimer les deux fichiers et retirer leurs lignes d'`ignorePatterns` ; rollback par `git revert`. **[D]** non fait : à valider par Wharf.
 
 ### A-08 — Vidéo d'accueil et valeur de repli obsolète — **P1 (performance)**
 - **Fait [FV]** : la vidéo hero d'accueil (`admin.bywharf.com/uploads/vidintro_….mp4`) pèse **6,96 Mo**, avec `Cache-Control: max-age=0` (pas de cache durable) et `preload="metadata"`.
