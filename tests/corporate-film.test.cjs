@@ -51,6 +51,7 @@ test('film page exposes the budget table, clear fictitious scenarios and real po
   assert.ok(html.includes('domiciliée au 122 rue Amelot'));
   assert.ok(html.includes('href="/work/rk7g1j5tjtahxx7l4khcntm4"'));
   assert.ok(html.includes('href="/work/j0pkln92345g7343c6ctpdgv"'));
+  assert.ok(html.includes('href="/agence-video-ia-paris"') && html.includes('href="/agence-audiovisuelle-paris"'), 'cross links to sibling offers');
   assert.ok(html.includes('href="/contact?parcours=video#votre-projet"'));
   assert.doesNotMatch(html, /À COMPLÉTER|Avis vérifiés/);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);

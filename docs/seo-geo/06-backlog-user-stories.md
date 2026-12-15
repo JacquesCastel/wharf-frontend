@@ -31,7 +31,7 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 | E-05 | Offre « Motion design B2B » (brouillon) | P1 | **Brief rédigé** ; non saisie | Validation Wharf |
 | E-06 | Offre « Production vidéo industrielle » | P1 cond. | Non créée | Réalisation réelle |
 | E-07 | Page « Budgets et modalités » | P1 | Non créée | **[D]** politique tarifaire |
-| E-08 | Audit des 30 articles (Conserver/Enrichir/Actualiser/Fusionner/Repositionner) | P1 | **À faire** (US-SEO-010) | — |
+| E-08 | Audit des 30 articles (Conserver/Enrichir/Actualiser/Fusionner/Repositionner) | P1 | **Première passe automatique faite** (`15-audit-articles.md`/`.csv`) ; classement éditorial non fait | **[D]** export Search Console, relecture |
 | E-09 | Enrichir le portfolio (3 réalisations publiées) | P0 | À faire | Accord clients, vidéos, résultats documentés |
 | E-10 | Articles backlog US-SEO-012 : coût, choix d'agence, budget, agence vs freelance, délais, journée de tournage, mesure d'efficacité, internalisation | P1 | **Aucun n'existe** [FV] ; ne pas recréer un équivalent | Validation, sources |
 | E-11 | P2 : témoignage client, série vidéo, communication interne, changement, portrait collaborateur | P2 | À étudier | Données d'intention |

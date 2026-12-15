@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15 — Phase 4 (éditorial et maillage, partie sans décision préalable)
+
+Modifié : `app/agence-video-ia-paris/page.tsx`, `app/film-corporate-paris/page.tsx`, tests associés. Ajouté : `15-audit-articles.md`, `15-audit-articles.csv`.
+- **Maillage** : la page IA affiche maintenant des lectures contextuelles (mécanisme existant `contextReadings`) et renvoie vers le pilier et la page corporate ; la page corporate renvoie vers le pilier et la page IA. Aucun texte éditorial modifié ; liens ajoutés en code, aucune URL changée. 87/87 tests, `tsc` et lint sans erreur.
+- **Correction d'une erreur de Phase 3** : le bloc « À lire sur le blog » est le pied de page du site (trois derniers articles), pas un bloc propre aux pages commerciales ; `13-audit-pages-commerciales.md` §2.2 est corrigé. Les 53 liens entrants de trois articles viennent de ce pied de page.
+- **E-08** : première passe automatique sur les 30 articles (métadonnées, liens) ; le classement éditorial n'est **pas** fait (lecture et données Search Console requises).
+- **Non fait, en attente** : G-01 (entité : Paris, adresse, profils) et E-10 (articles du brief) dépendent de décisions de Wharf ; route de rendu des offres, relations inverses et ajout des offres au sitemap attendent la validation du contenu des offres.
+- Rollback : `git revert`.
+
 ## 2026-12-15 — Phase 3 (architecture et offres, rien de publié ni déployé)
 
 Ajouté : `cms/src/api/offre-audiovisuelle/`, `cms/src/components/offre/` ; modifié : `cms/src/api/projet/content-types/projet/schema.json` (10 champs facultatifs, ajouts seuls). Documents : `13-audit-pages-commerciales.md`, `14-briefs-offres.md`, sections « Phase 3 » de `07` et `12`.

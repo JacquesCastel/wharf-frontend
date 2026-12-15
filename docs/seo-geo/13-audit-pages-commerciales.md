@@ -6,9 +6,9 @@ Date : 15 décembre 2026 · Source : HTML servi en production par `https://bywha
 
 | Page | H1 | Mots (hors gabarit) | Liens vers réalisations | Liens vers le contact | Liens vers articles |
 |---|---|---|---|---|---|
-| `/agence-audiovisuelle-paris` (pilier) | Agence audiovisuelle à Paris — production vidéo B2B | ~1 200 | 3 fiches + `/work#realisations` | 3 (`?parcours=video`) + mailto | 3 articles « vidéo B2B » dans le corps + bloc « À lire » |
-| `/film-corporate-paris` | Production de films corporate à Paris : rendre votre entreprise concrète | ~1 750 | 2 fiches + `/work#realisations` | 2 + mailto | 1 article dans le corps + bloc « À lire » |
-| `/agence-video-ia-paris` | Agence vidéo IA à Paris : donner forme à votre récit | ~1 130 | 1 fiche (démonstration) | 2 (`?parcours=creation-ia`) + mailto | bloc « À lire » seulement |
+| `/agence-audiovisuelle-paris` (pilier) | Agence audiovisuelle à Paris — production vidéo B2B | ~1 200 | 3 fiches + `/work#realisations` | 3 (`?parcours=video`) + mailto | 3 articles « vidéo B2B » dans le corps |
+| `/film-corporate-paris` | Production de films corporate à Paris : rendre votre entreprise concrète | ~1 750 | 2 fiches + `/work#realisations` | 2 + mailto | 1 article dans le corps |
+| `/agence-video-ia-paris` | Agence vidéo IA à Paris : donner forme à votre récit | ~1 130 | 1 fiche (démonstration) | 2 (`?parcours=creation-ia`) + mailto | aucun dans le corps (corrigé en Phase 4) |
 
 Les trois pages ont un H1 unique, un plan H2/H3 cohérent, un appel à l'action vers le formulaire avec parcours dédié, des FAQ visibles, et des données structurées (Service, FAQPage, BreadcrumbList : voir `01-audit-technique.md`).
 
@@ -20,10 +20,10 @@ Le bloc « Quel film pour quel enjeu ? » de `/agence-audiovisuelle-paris` liste
 - **Solution [R]** : pages d'offre E-03 (interview dirigeant), E-04 (marque employeur), E-05 (motion design), créées en **brouillon** à partir du modèle `offre-audiovisuelle` (voir `07-modeles-strapi.md`) ; la page pilier ne les relie qu'une fois validées et publiées.
 - **Dépendances** : validation du contenu par Wharf ; réalisations réelles pour illustrer. **Risque** : annoncer un format sans preuve ; mitigation : la page expose la méthode, pas de références inventées.
 
-### 2.2 Bloc « À lire sur le blog » identique sur les trois pages — **P1** [FV]
-Les mêmes trois articles (preuves B2B, storyboard motion design, quand utiliser l'animation) apparaissent en bas des trois pages, quel que soit le sujet.
-- **Impact [H]** : maillage peu discriminant ; la page IA ne renvoie pas vers un article sur la création IA dans son corps.
-- **Solution [R]** : sélection contextuelle par page (le mécanisme `contextReadings` existe déjà dans `app/lib/content-paths.ts`) ; à traiter avec la stratégie de maillage (`08-strategie-maillage.md`), Phase 4.
+### 2.2 Les trois pages ne proposent pas toutes des lectures contextuelles — **P1** [FV]
+Le bloc « À lire sur le blog Wharf » de bas de page est le **pied de page du site** : il affiche les trois derniers articles publiés sur toutes les pages (ce qui explique 53 liens entrants pour ces trois articles dans `02-inventaire-urls.csv`). Il n'est donc pas un maillage contextuel. Dans le corps des pages : le pilier relie 3 articles, la page corporate 1 article, **la page IA aucun**.
+- **Correction (Phase 4)** : une première version de cet audit (Phase 3) décrivait ce bloc comme propre aux trois pages ; l'erreur est corrigée ici.
+- **Solution [R]** : lectures contextuelles via `contextReadings` ; **appliqué en Phase 4 sur la page IA** (voir `CHANGELOG.md`).
 
 ### 2.3 Maillage entre offres inégal — **P1** [FV]
 - Le pilier renvoie vers corporate et IA ; corporate renvoie vers le pilier mais **pas vers la page IA dans son corps** ; la page IA renvoie vers corporate mais pas explicitement vers le pilier (le pied de page l'assure globalement).
