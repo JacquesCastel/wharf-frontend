@@ -121,3 +121,45 @@ Alternative côté Strapi : `maxAge` sur le middleware `strapi::public` (nécess
 - [ ] Un point de retour est identifié (commit précédent déployé : `5876ed3`) et le script de déploiement sait redéployer ce commit.
 - [ ] Plage de déploiement hors pic ; personne pour surveiller 24 h : **No-go**.
 - Limites connues : Node 24 non testé localement ; Core Web Vitals non mesurés (T-07) ; comportement derrière Nginx non observé.
+
+## T-01 bis — Redirection `www` → apex côté Nginx (à appliquer par Wharf, non appliqué)
+
+**Pourquoi** : redirection plus robuste que celle du code (`next.config.mjs`) : elle ne dépend ni du déploiement de l'application ni de la transmission de l'en-tête `Host`. Les deux peuvent coexister ; celle du code devient un filet de sécurité. **[H]** Le fichier de configuration réel n'a pas été consulté : chemins, certificats et blocs `server` existants sont à adapter.
+
+**Prérequis** : le certificat TLS de `www.bywharf.com` doit exister (sinon le navigateur affiche une erreur avant la redirection). Vérification : `openssl s_client -connect www.bywharf.com:443 -servername www.bywharf.com </dev/null 2>/dev/null | openssl x509 -noout -subject -ext subjectAltName`.
+
+```nginx
+# Ajouter à côté du bloc server existant de bywharf.com ; ne pas modifier ce dernier.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.bywharf.com;
+    return 301 https://bywharf.com$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name www.bywharf.com;
+
+    # Reprendre les mêmes lignes ssl_certificate / ssl_certificate_key que le bloc bywharf.com,
+    # à condition que le certificat couvre www.bywharf.com.
+    ssl_certificate     /CHEMIN/VERS/fullchain.pem;
+    ssl_certificate_key /CHEMIN/VERS/privkey.pem;
+
+    return 301 https://bywharf.com$request_uri;
+}
+```
+
+**Si `www.bywharf.com` figure déjà dans le `server_name` du bloc principal** (cas probable, puisque `www` répond en 200) : le retirer de cette ligne, sinon les deux blocs se disputent le même nom ; le nouveau bloc prend alors le relais.
+
+**Application (Nginx 1.24 / Ubuntu)** :
+1. Sauvegarder : `sudo cp -a /etc/nginx /etc/nginx.bak-$(date +%F)`.
+2. Éditer, puis `sudo nginx -t` (doit afficher « syntax is ok »).
+3. `sudo systemctl reload nginx` (rechargement sans coupure).
+4. Vérifier : `curl -sI http://www.bywharf.com/work` et `curl -sI https://www.bywharf.com/work` → `301` avec `location: https://bywharf.com/work` ; `curl -sI https://bywharf.com/` → 200 inchangé.
+
+**Rollback** : restaurer la sauvegarde (`sudo rm -r /etc/nginx && sudo mv /etc/nginx.bak-<date> /etc/nginx`), `sudo nginx -t`, `sudo systemctl reload nginx`.
+
+**Points d'attention** : HSTS actuel limité à l'hôte (sans `includeSubDomains`), à ne pas modifier ; ne pas toucher aux blocs `admin.bywharf.com` (Strapi) ni aux autres applications du serveur ; après la mise en place, Search Console : soumettre le sitemap de l'apex.
