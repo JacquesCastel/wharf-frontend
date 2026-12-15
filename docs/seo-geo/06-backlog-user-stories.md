@@ -1,0 +1,71 @@
+# 06 — Backlog priorisé
+
+Date : 15 décembre 2026. Priorités proposées (P0 > P1 > P2). **[FV] [H] [R] [D]** comme dans les autres documents.
+Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce que Phase 1 a réellement établi.
+
+## 1. Backlog technique
+
+| ID | Sujet | Prio | État après Phase 1 | Dépendances / décision |
+|---|---|---|---|---|
+| T-01 | Redirection www → apex (A-01) | P0 | Constat vérifié | **[D]** Nginx, hors dépôt |
+| T-02 | `npm run lint` fonctionnel (A-05) | P0 | Constat vérifié | Compatibilité ESLint / Next 16 |
+| T-03 | Script `npm test` (A-06) | P2 | Constat vérifié | — |
+| T-04 | Slugs `/work/<slug>` + 301 (A-02) | P1 | Constat vérifié | **[D]** migration |
+| T-05 | Stratégie de cache / revalidation (A-03) | P1 | Constat vérifié ; impact à mesurer | Webhook Strapi, mesures de perf |
+| T-06 | Livraison vidéo : cache long, repli obsolète (A-08) | P1 | Constat vérifié | Nginx/Strapi uploads |
+| T-07 | Mesure Core Web Vitals (labo + terrain) | P0 | **Non fait** | **[D]** accès CrUX / Search Console / PageSpeed |
+| T-08 | Comparaison rendu HTML initial vs JS | P1 | **Non fait** | Navigateur headless |
+| T-09 | Crawl des liens internes cassés | P1 | Partiel (liens comptés, non testés) | — |
+| T-10 | Vérification FAQPage vs contenu visible (A-09) | P2 | À faire | — |
+| T-11 | Métadonnées mineures (A-10) | P2 | Constat vérifié | Validation éditoriale |
+| T-12 | Fichier `page.tsx` racine (A-07) | P2 | Hypothèse | Vérifier les imports |
+
+## 2. Backlog éditorial
+
+| ID | Sujet | Prio | État | Dépendance |
+|---|---|---|---|---|
+| E-01 | Auditer `/agence-audiovisuelle-paris` (pilier) : contenu, vocabulaire, liens vers les offres | P0 | À faire | — |
+| E-02 | Auditer `/film-corporate-paris` et `/agence-video-ia-paris` | P0 | À faire | — |
+| E-03 | Offre « Interview vidéo de dirigeant » (brouillon) | P1 | Non créée | Validation Wharf |
+| E-04 | Offre « Film marque employeur » (brouillon) | P1 | Non créée | Validation Wharf |
+| E-05 | Offre « Motion design B2B » (brouillon) | P1 | Non créée | Validation Wharf |
+| E-06 | Offre « Production vidéo industrielle » | P1 cond. | Non créée | Réalisation réelle |
+| E-07 | Page « Budgets et modalités » | P1 | Non créée | **[D]** politique tarifaire |
+| E-08 | Audit des 30 articles (Conserver/Enrichir/Actualiser/Fusionner/Repositionner) | P1 | **À faire** (US-SEO-010) | — |
+| E-09 | Enrichir le portfolio (3 réalisations publiées) | P0 | À faire | Accord clients, vidéos, résultats documentés |
+| E-10 | Articles backlog US-SEO-012 : coût, choix d'agence, budget, agence vs freelance, délais, journée de tournage, mesure d'efficacité, internalisation | P1 | **Aucun n'existe** [FV] ; ne pas recréer un équivalent | Validation, sources |
+| E-11 | P2 : témoignage client, série vidéo, communication interne, changement, portrait collaborateur | P2 | À étudier | Données d'intention |
+
+## 3. Backlog Strapi / produit
+
+| ID | Sujet | Prio | État |
+|---|---|---|---|
+| S-01 | Modèle « page offre » réutilisable (US-SEO-007) | P1 | Non existant : les pages commerciales sont **codées** (`corporate-film.ts`, `video-ia.ts`) |
+| S-02 | Type de réalisation (client / propre / démonstration / recherche) | P0 | Absent du modèle `projet` |
+| S-03 | Champs fiche réalisation (secteur, enjeu, parti pris, dispositif, résultats…) | P0 | Partiel via `contenu` (dynamic zone) |
+| S-04 | Relations projet ↔ offres ↔ problématiques ↔ articles | P1 | Existe partiellement : `relatedProjectIds` (article → projets) |
+| S-05 | Données vidéo (durée, date, transcription, sous-titres) | P1 | À définir |
+
+Voir `07-modeles-strapi.md`.
+
+## 4. Backlog UX / mesure / GEO
+
+| ID | Sujet | Prio | État |
+|---|---|---|---|
+| U-01 | Lisibilité du positionnement de l'accueil | P1 | **Proposition UX requise** avant modification |
+| U-02 | Parcours article → offre → réalisation → contact | P1 | Analyse à faire (`08-strategie-maillage.md`) |
+| U-03 | Accessibilité WCAG 2.2 AA des composants modifiés | P1 | Par composant |
+| D-01 | Baseline GEO adaptée aux requêtes de découverte du brief | P0 | `GEO_BASELINE.md` existe mais **ne contient pas** les requêtes de découverte (agence audiovisuelle Paris…) : à compléter |
+| D-02 | Export Search Console 28 j / 90 j | P0 | **[D]** accès à fournir |
+| D-03 | Événements de mesure | P2 | **Déjà couverts** pour les 4 principaux (voir `10-instrumentation.md`) |
+| G-01 | Cohérence de l'entité Wharf (adresse, zone, profils) | P1 | `areaServed` = France seule ; pas d'adresse ; sameAs : Google Maps + LinkedIn ; YouTube absent |
+| G-02 | `llms.txt` | P2 | Absent (404) — facultatif, non prioritaire |
+
+## 5. Séquencement proposé (sous réserve de validation)
+
+1. **Phase 2 (fondations)** : T-01, T-02, T-07, T-08, T-09, T-04, T-06, T-05.
+2. **Phase 3 (architecture et offres)** : S-02, S-03, S-01, S-04, E-09, puis E-01 à E-05 en brouillon.
+3. **Phase 4 (éditorial, GEO, vidéo)** : E-08, E-10, maillage, G-01, structured data, vidéos.
+4. **Phase 5 (UX, mesure, recette)** : U-01 à U-03, D-01 à D-03, recette, déploiement.
+
+**Écart avec le brief** : le Lot 4 (portfolio) est P0 mais placé en Phase 3 ; je propose de démarrer S-02/S-03 dès la fin de la Phase 2.
