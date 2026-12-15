@@ -7,7 +7,7 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 
 | ID | Sujet | Prio | État après Phase 1 | Dépendances / décision |
 |---|---|---|---|---|
-| T-01 | Redirection www → apex (A-01) | P0 | Constat vérifié | **[D]** Nginx, hors dépôt |
+| T-01 | Redirection www → apex (A-01) | P0 | **Code prêt en Phase 2** (`next.config.mjs`, 301 sur l'hôte `www`) ; actif seulement après déploiement | Validation de déploiement ; à terme, redirection Nginx possible en complément |
 | T-02 | `npm run lint` fonctionnel (A-05) | P0 | **Fait en Phase 2** (`eslint .`, 0 erreur, 44 avertissements de dette existante) | Compatibilité ESLint / Next 16 |
 | T-03 | Script `npm test` (A-06) | P2 | **Fait en Phase 2** (`node --test tests/*.test.cjs`, 82/82) | — |
 | T-04 | Slugs `/work/<slug>` + 301 (A-02) | P1 | Constat vérifié | **[D]** migration |

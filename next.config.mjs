@@ -1,6 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  async redirects() {
+    // Consolidate the www host onto the canonical apex domain (SITE_URL) with a permanent redirect.
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www\\.bywharf\\.com(?::\\d+)?' }],
+        destination: 'https://bywharf.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const privateHeaders = ['/admin/:path*', '/sommaire/:path*', '/projets/:path*', '/clients/:path*', '/prospection/:path*', '/desinscription/:path*', '/login', '/typography-demo'].map(source => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }));
     return [
