@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — T-10 : FAQPage vs contenu visible
+
+Modifié : `01-audit-technique.md` (A-09), `06-backlog-user-stories.md`. Aucun code modifié.
+- Comparaison de la production (2 pages, 10 questions) : questions et réponses du JSON-LD toutes présentes dans le contenu visible. Le JSON-LD et l'affichage partagent la même source, donc pas de dérive possible sans changement de code.
+
 ## 2026-12-15 — G-02 : `llms.txt` (non déployé)
 
 Ajouté : `app/llms.txt/route.ts`, `app/lib/llms.ts`, `tests/llms.test.cjs`. Modifié : `09-strategie-geo.md`, `06-backlog-user-stories.md`.

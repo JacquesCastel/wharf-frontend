@@ -16,7 +16,7 @@ Chaque ligne reprend les user stories du brief ; la colonne « État » dit ce q
 | T-07 | Mesure Core Web Vitals (labo + terrain) | P0 | **Non fait** | **[D]** accès CrUX / Search Console / PageSpeed |
 | T-08 | Comparaison rendu HTML initial vs JS | P1 | **Fait en Phase 2** : aucune différence de contenu indexable (voir `01-audit-technique.md` §3 bis) | Inspection d'URL Googlebot en complément **[D]** |
 | T-09 | Crawl des liens internes cassés | P1 | **Fait en Phase 2** : 106 cibles internes testées sur 54 pages, 0 cassée (`tools/check-links.py`) | — |
-| T-10 | Vérification FAQPage vs contenu visible (A-09) | P2 | À faire | — |
+| T-10 | Vérification FAQPage vs contenu visible (A-09) | P2 | **Fait** : 10 questions / 10 réponses visibles, aucune divergence (voir `01-audit-technique.md` A-09) ; aucune modification de code | — |
 | T-11 | Métadonnées mineures (A-10) | P2 | Constat vérifié | Validation éditoriale |
 | T-12 | Fichier `page.tsx` racine (A-07) | P2 | Hypothèse | Vérifier les imports |
 

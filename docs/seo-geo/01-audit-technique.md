@@ -100,6 +100,7 @@ Aucune modification fonctionnelle n'a été faite. Tout le contenu de ce documen
 
 ### A-09 — FAQPage sur les pages commerciales — **P2 (vérification)**
 - **Fait [FV]** : `/film-corporate-paris` et `/agence-video-ia-paris` émettent un `FAQPage` JSON-LD.
+- **Vérifié le 2026-12-15 (T-10) [FV]** : sur la production, les 10 questions (5 par page) sont visibles dans la page, et les 10 réponses aussi (comparaison phrase par phrase). Seule la réponse « prix » de `/film-corporate-paris` n'est pas contiguë dans le DOM : un tableau de formats s'intercale entre ses paragraphes ; chaque phrase du JSON-LD est bien visible. Cause structurelle écartée : le JSON-LD et l'affichage viennent de la même fonction (`corporateFilmFaq`, `videoIaFaq`) et du même texte Strapi. Les réponses sont dans des `<details>` repliés ; **[H]** Google les traite comme du contenu visible (à re-vérifier dans sa documentation).
 - **Hypothèse [H]** : Google a restreint les résultats enrichis FAQ à quelques sites institutionnels ; le balisage ne produira probablement pas d'affichage enrichi, mais il reste valide. À re-vérifier dans la documentation Google actuelle.
 - **Exigence** : les questions/réponses du JSON-LD doivent correspondre exactement au contenu visible (à contrôler en Phase 4).
 
